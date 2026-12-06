@@ -1,3 +1,4 @@
+
 package si.mojglas.navigationshowcaseapp;
 
 import android.content.Intent;
@@ -115,13 +116,10 @@ public class MainActivity extends AppCompatActivity {
     // Ustvarjanje in povezovanje zavihkov
     private void setupViewPager() {
 
-        // Ustvarimo adapter za tri fragmente
         ViewPagerAdapter adapter = new ViewPagerAdapter(this);
 
-        // Adapter povežemo z ViewPager2
         viewPager.setAdapter(adapter);
 
-        // Povežemo zavihke in ViewPager2
         new TabLayoutMediator(tabLayout, viewPager,
                 (tab, position) -> {
 
@@ -193,45 +191,47 @@ public class MainActivity extends AppCompatActivity {
 
             } else if (id == R.id.nav_settings) {
 
-                Toast.makeText(
-                        this,
-                        "Nastavitve bomo izdelali pozneje.",
-                        Toast.LENGTH_SHORT
-                ).show();
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        SettingsActivity.class
+                );
+
+                startActivity(intent);
 
             } else if (id == R.id.nav_share) {
 
+                // Ustvarimo Intent za deljenje
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+
+                // Določimo vrsto vsebine
+                shareIntent.setType("text/plain");
+
+                // Besedilo, ki ga bomo delili
+                String shareText =
+                        "Preizkusi aplikacijo UserNavigation!\n\n" +
+                                "UserNavigation je aplikacija za spoznavanje " +
+                                "računalniških tehnologij. Vsebuje katalog " +
+                                "komponent, programskih jezikov in operacijskih sistemov.";
+
+                // Dodamo besedilo v Intent
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+
+                // Odpremo Androidov meni za deljenje
+                Intent chooser = Intent.createChooser(
+                        shareIntent,
+                        "Deli aplikacijo UserNavigation"
+                );
+
+                startActivity(chooser);
+
+            } else if (id == R.id.nav_about) {
+
                 Toast.makeText(
                         this,
-                        "Deljenje aplikacije bomo uredili pozneje.",
-                        Toast.LENGTH_SHORT
+                        "UserNavigation - Katalog računalniških tehnologij",
+                        Toast.LENGTH_LONG
                 ).show();
-
-            } else if (id == R.id.nav_share) {
-
-            // Ustvarimo Intent za deljenje
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-
-            // Določimo vrsto vsebine
-            shareIntent.setType("text/plain");
-
-            // Besedilo, ki ga bomo delili
-            String shareText =
-                    "Preizkusi aplikacijo UserNavigation!\n\n" +
-                            "UserNavigation je aplikacija za spoznavanje " +
-                            "računalniških tehnologij. Vsebuje katalog " +
-                            "komponent, programskih jezikov in operacijskih sistemov.";
-
-            // Dodamo besedilo v Intent
-            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
-
-            // Odpremo Androidov meni za deljenje
-            Intent chooser = Intent.createChooser(
-                    shareIntent,
-                    "Deli aplikacijo UserNavigation"
-            );
-
-            startActivity(chooser);
+            }
 
             // Zapremo navigacijski predal
             drawerLayout.closeDrawers();
