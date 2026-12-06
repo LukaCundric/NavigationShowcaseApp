@@ -24,6 +24,7 @@ public class TechItemStorage {
         );
     }
 
+    // Shranjevanje vseh elementov
     public static void saveItems(Context context, List<TechItem> items) {
 
         JSONArray jsonArray = new JSONArray();
@@ -54,6 +55,7 @@ public class TechItemStorage {
         }
     }
 
+    // Pridobivanje vseh shranjenih elementov
     public static List<TechItem> getItems(Context context) {
 
         List<TechItem> items = new ArrayList<>();
@@ -74,7 +76,10 @@ public class TechItemStorage {
                         object.optString("description"),
                         object.optString("category"),
                         object.optString("extraInfo"),
-                        object.optInt("icon", android.R.drawable.ic_menu_info_details)
+                        object.optInt(
+                                "icon",
+                                android.R.drawable.ic_menu_info_details
+                        )
                 );
 
                 item.setOriginalTitle(
@@ -94,23 +99,52 @@ public class TechItemStorage {
         return items;
     }
 
-    public static void addItem(Context context, TechItem item) {
+    // Dodajanje novega elementa
+    public static boolean addItem(Context context, TechItem item) {
 
         List<TechItem> items = getItems(context);
 
-        item.setOriginalTitle(item.getTitle());
+        String title = item.getTitle().trim();
+
+        // Preverimo, ali element s takim imenom že obstaja
+        for (TechItem existingItem : items) {
+
+            if (existingItem.getTitle().equalsIgnoreCase(title)) {
+                return false;
+            }
+        }
+
+        item.setOriginalTitle(title);
 
         items.add(item);
 
         saveItems(context, items);
+
+        return true;
     }
 
+    // Urejanje obstoječega elementa
     public static boolean updateItem(
             Context context,
             String originalTitle,
             TechItem updatedItem) {
 
+        if (originalTitle == null || originalTitle.isEmpty()) {
+            return false;
+        }
+
         List<TechItem> items = getItems(context);
+
+        // Preverimo, ali novo ime že uporablja drug shranjeni element
+        for (TechItem item : items) {
+
+            if (!item.getOriginalTitle().equals(originalTitle)
+                    && item.getTitle().equalsIgnoreCase(
+                    updatedItem.getTitle().trim())) {
+
+                return false;
+            }
+        }
 
         updatedItem.setOriginalTitle(originalTitle);
 
@@ -125,31 +159,34 @@ public class TechItemStorage {
             }
         }
 
-        // Začetni element še ni shranjen, zato shranimo njegovo spremembo.
+        // Začetni element še ni shranjen, zato shranimo njegovo spremembo
         items.add(updatedItem);
         saveItems(context, items);
 
         return true;
     }
 
-    public static boolean deleteItem(Context context, String originalTitle) {
+    // Brisanje elementa
+    public static boolean deleteItem(
+            Context context,
+            String originalTitle) {
+
+        if (originalTitle == null) {
+            return false;
+        }
 
         List<TechItem> items = getItems(context);
 
         boolean removed = false;
 
-        for (int i = 0; i < items.size(); i++) {
+        for (int i = items.size() - 1; i >= 0; i--) {
 
             TechItem item = items.get(i);
 
-            String savedOriginalTitle = item.getOriginalTitle();
-
-            if (savedOriginalTitle != null
-                    && savedOriginalTitle.equals(originalTitle)) {
+            if (originalTitle.equals(item.getOriginalTitle())) {
 
                 items.remove(i);
                 removed = true;
-                break;
             }
         }
 
@@ -160,6 +197,7 @@ public class TechItemStorage {
         return removed;
     }
 
+    // Brisanje vseh shranjenih elementov
     public static void deleteAllItems(Context context) {
 
         getPreferences(context)

@@ -1,3 +1,4 @@
+
 package si.mojglas.navigationshowcaseapp;
 
 import android.app.AlertDialog;
@@ -96,7 +97,6 @@ public class DetailActivity extends AppCompatActivity {
         );
 
         prikaziPodatke();
-
         updateFavoriteButton();
 
         // Gumb za priljubljene
@@ -116,8 +116,7 @@ public class DetailActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        List<TechItem> savedItems =
-                TechItemStorage.getItems(this);
+        List<TechItem> savedItems = TechItemStorage.getItems(this);
 
         for (TechItem item : savedItems) {
 
@@ -133,9 +132,13 @@ public class DetailActivity extends AppCompatActivity {
                 prikaziPodatke();
                 updateFavoriteButton();
 
-                break;
+                return;
             }
         }
+
+        // Če element ni shranjen kot sprememba,
+        // ohranimo podatke, ki smo jih prejeli z Intentom.
+        updateFavoriteButton();
     }
 
     // Prikaz vseh podatkov
@@ -173,6 +176,7 @@ public class DetailActivity extends AppCompatActivity {
 
         if (favoriteManager.isFavorite(title)) {
 
+            favoriteManager.removeFavorite(originalTitle);
             favoriteManager.removeFavorite(title);
 
             prikaziSporocilo("Odstranjeno iz priljubljenih.");
@@ -188,6 +192,8 @@ public class DetailActivity extends AppCompatActivity {
                     icon
             );
 
+            item.setOriginalTitle(originalTitle);
+
             favoriteManager.addFavorite(item);
 
             prikaziSporocilo("Dodano med priljubljene.");
@@ -198,9 +204,13 @@ public class DetailActivity extends AppCompatActivity {
 
     private void updateFavoriteButton() {
 
-        if (favoriteManager.isFavorite(title)) {
+        if (favoriteManager.isFavorite(title)
+                || favoriteManager.isFavorite(originalTitle)) {
+
             btnFavorite.setText("Odstrani iz priljubljenih");
+
         } else {
+
             btnFavorite.setText("Dodaj med priljubljene");
         }
     }
@@ -223,9 +233,13 @@ public class DetailActivity extends AppCompatActivity {
         MenuItem favoriteItem =
                 menu.findItem(R.id.context_favorite);
 
-        if (favoriteManager.isFavorite(title)) {
+        if (favoriteManager.isFavorite(title)
+                || favoriteManager.isFavorite(originalTitle)) {
+
             favoriteItem.setTitle("Odstrani iz priljubljenih");
+
         } else {
+
             favoriteItem.setTitle("Dodaj med priljubljene");
         }
     }
@@ -336,17 +350,26 @@ public class DetailActivity extends AppCompatActivity {
                 .setNegativeButton("Prekliči", null)
                 .setPositiveButton("Izbriši", (dialog, which) -> {
 
-                    TechItemStorage.deleteItem(
+                    boolean deleted = TechItemStorage.deleteItem(
                             this,
                             originalTitle
                     );
 
-                    favoriteManager.removeFavorite(title);
-                    favoriteManager.removeFavorite(originalTitle);
+                    if (deleted) {
 
-                    prikaziSporocilo("Element je bil izbrisan.");
+                        favoriteManager.removeFavorite(title);
+                        favoriteManager.removeFavorite(originalTitle);
 
-                    finish();
+                        prikaziSporocilo("Element je bil izbrisan.");
+
+                        finish();
+
+                    } else {
+
+                        prikaziSporocilo(
+                                "Elementa ni bilo mogoče izbrisati."
+                        );
+                    }
                 })
                 .show();
     }
