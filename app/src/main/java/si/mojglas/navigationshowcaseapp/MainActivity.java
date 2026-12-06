@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
+import com.google.android.material.tabs.TabLayoutMediator;
+import si.mojglas.navigationshowcaseapp.adapter.ViewPagerAdapter;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -82,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
         drawerToggle.syncState();
 
         // Začasna priprava treh zavihkov
-        setupTabs();
+        setupViewPager();
 
         // Poslušanje klikov v navigacijskem predalu
         setupNavigation();
@@ -98,40 +100,34 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // Ustvarjanje zavihkov
-    private void setupTabs() {
+    private void setupViewPager() {
 
-        tabLayout.addTab(
-                tabLayout.newTab().setText(R.string.category_components)
-        );
+        // Ustvarimo adapter za tri fragmente
+        ViewPagerAdapter adapter = new ViewPagerAdapter(this);
 
-        tabLayout.addTab(
-                tabLayout.newTab().setText(R.string.category_languages)
-        );
+        // Adapter povežemo z ViewPager2
+        viewPager.setAdapter(adapter);
 
-        tabLayout.addTab(
-                tabLayout.newTab().setText(R.string.category_systems)
-        );
+        // Povežemo zavihke in ViewPager2
+        new TabLayoutMediator(tabLayout, viewPager,
+                (tab, position) -> {
 
-        tabLayout.addOnTabSelectedListener(
-                new TabLayout.OnTabSelectedListener() {
+                    switch (position) {
 
-                    @Override
-                    public void onTabSelected(TabLayout.Tab tab) {
+                        case 0:
+                            tab.setText(R.string.category_components);
+                            break;
 
-                        int position = tab.getPosition();
+                        case 1:
+                            tab.setText(R.string.category_languages);
+                            break;
 
-                        viewPager.setCurrentItem(position, true);
+                        case 2:
+                            tab.setText(R.string.category_systems);
+                            break;
                     }
 
-                    @Override
-                    public void onTabUnselected(TabLayout.Tab tab) {
-                    }
-
-                    @Override
-                    public void onTabReselected(TabLayout.Tab tab) {
-                    }
-                }
-        );
+                }).attach();
     }
 
     // Obravnava izbire v navigacijskem predalu
