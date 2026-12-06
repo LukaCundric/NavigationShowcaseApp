@@ -1,5 +1,7 @@
 package si.mojglas.navigationshowcaseapp.adapter;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,15 +13,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import si.mojglas.navigationshowcaseapp.DetailActivity;
 import si.mojglas.navigationshowcaseapp.R;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
 
 public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder> {
 
     private List<TechItem> itemList;
+    private Context context;
 
     // Konstruktor
-    public ItemAdapter(List<TechItem> itemList) {
+    public ItemAdapter(Context context, List<TechItem> itemList) {
+        this.context = context;
         this.itemList = itemList;
     }
 
@@ -47,6 +52,19 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
         holder.txtTitle.setText(item.getTitle());
         holder.txtDescription.setText(item.getDescription());
         holder.imgIcon.setImageResource(item.getIcon());
+
+        // Klik na posamezno kartico
+        holder.itemView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(context, DetailActivity.class);
+
+            intent.putExtra("title", item.getTitle());
+            intent.putExtra("description", item.getDescription());
+            intent.putExtra("icon", item.getIcon());
+
+            context.startActivity(intent);
+
+        });
     }
 
     // Vrne število elementov

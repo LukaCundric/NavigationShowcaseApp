@@ -77,7 +77,7 @@ public class LanguagesFragment extends Fragment {
                 android.R.drawable.ic_menu_preferences
         ));
 
-        ItemAdapter adapter = new ItemAdapter(items);
+        ItemAdapter adapter = new ItemAdapter(requireContext(), items);
 
         recyclerView.setAdapter(adapter);
 
