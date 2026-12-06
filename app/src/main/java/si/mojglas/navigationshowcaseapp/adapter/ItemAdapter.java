@@ -11,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import si.mojglas.navigationshowcaseapp.DetailActivity;
@@ -20,15 +21,18 @@ import si.mojglas.navigationshowcaseapp.model.TechItem;
 public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder> {
 
     private List<TechItem> itemList;
+    private List<TechItem> originalList;
     private Context context;
 
-    // Konstruktor
     public ItemAdapter(Context context, List<TechItem> itemList) {
+
         this.context = context;
-        this.itemList = itemList;
+
+        this.itemList = new ArrayList<>(itemList);
+
+        this.originalList = new ArrayList<>(itemList);
     }
 
-    // Ustvari posamezno kartico
     @NonNull
     @Override
     public ItemViewHolder onCreateViewHolder(
@@ -41,7 +45,6 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
         return new ItemViewHolder(view);
     }
 
-    // Napolni kartico s podatki
     @Override
     public void onBindViewHolder(
             @NonNull ItemViewHolder holder,
@@ -53,7 +56,6 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
         holder.txtDescription.setText(item.getDescription());
         holder.imgIcon.setImageResource(item.getIcon());
 
-        // Klik na posamezno kartico
         holder.itemView.setOnClickListener(v -> {
 
             Intent intent = new Intent(context, DetailActivity.class);
@@ -63,17 +65,34 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
             intent.putExtra("icon", item.getIcon());
 
             context.startActivity(intent);
-
         });
     }
 
-    // Vrne število elementov
     @Override
     public int getItemCount() {
         return itemList.size();
     }
 
-    // Povezava gradnikov kartice
+    // Posodobitev seznama po iskanju
+    public void updateList(List<TechItem> newList) {
+
+        itemList.clear();
+
+        itemList.addAll(newList);
+
+        notifyDataSetChanged();
+    }
+
+    // Ponastavitev na vse elemente
+    public void resetList() {
+
+        itemList.clear();
+
+        itemList.addAll(originalList);
+
+        notifyDataSetChanged();
+    }
+
     public static class ItemViewHolder extends RecyclerView.ViewHolder {
 
         ImageView imgIcon;

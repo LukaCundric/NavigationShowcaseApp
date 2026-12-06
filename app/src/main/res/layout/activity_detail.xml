@@ -54,6 +54,14 @@
             android:lineSpacingExtra="6dp"
             android:textColor="?android:attr/textColorSecondary"/>
 
+        <Button
+            android:id="@+id/btnFavorite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Dodaj med priljubljene"
+            android:textAllCaps="false"/>
+
     </LinearLayout>
 
 </ScrollView>

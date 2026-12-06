@@ -1,5 +1,6 @@
 package si.mojglas.navigationshowcaseapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -93,7 +94,6 @@ public class MainActivity extends AppCompatActivity {
         );
 
         drawerLayout.addDrawerListener(drawerToggle);
-
         drawerToggle.syncState();
 
         // Nastavitev treh zavihkov in fragmentov
@@ -150,7 +150,17 @@ public class MainActivity extends AppCompatActivity {
 
             int id = item.getItemId();
 
-            if (id == R.id.nav_home) {
+            // Iskanje tehnologij
+            if (id == R.id.nav_search) {
+
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        SearchActivity.class
+                );
+
+                startActivity(intent);
+
+            } else if (id == R.id.nav_home) {
 
                 tabLayout.selectTab(tabLayout.getTabAt(0));
 
@@ -174,11 +184,12 @@ public class MainActivity extends AppCompatActivity {
 
             } else if (id == R.id.nav_favorites) {
 
-                Toast.makeText(
-                        this,
-                        "Priljubljeni elementi bodo dodani pozneje.",
-                        Toast.LENGTH_SHORT
-                ).show();
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        FavoritesActivity.class
+                );
+
+                startActivity(intent);
 
             } else if (id == R.id.nav_settings) {
 
@@ -196,14 +207,31 @@ public class MainActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT
                 ).show();
 
-            } else if (id == R.id.nav_about) {
+            } else if (id == R.id.nav_share) {
 
-                Toast.makeText(
-                        this,
-                        "UserNavigation - Katalog računalniških tehnologij",
-                        Toast.LENGTH_LONG
-                ).show();
-            }
+            // Ustvarimo Intent za deljenje
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+
+            // Določimo vrsto vsebine
+            shareIntent.setType("text/plain");
+
+            // Besedilo, ki ga bomo delili
+            String shareText =
+                    "Preizkusi aplikacijo UserNavigation!\n\n" +
+                            "UserNavigation je aplikacija za spoznavanje " +
+                            "računalniških tehnologij. Vsebuje katalog " +
+                            "komponent, programskih jezikov in operacijskih sistemov.";
+
+            // Dodamo besedilo v Intent
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+
+            // Odpremo Androidov meni za deljenje
+            Intent chooser = Intent.createChooser(
+                    shareIntent,
+                    "Deli aplikacijo UserNavigation"
+            );
+
+            startActivity(chooser);
 
             // Zapremo navigacijski predal
             drawerLayout.closeDrawers();
