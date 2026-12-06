@@ -33,7 +33,7 @@
 
             <item
                 android:id="@+id/sort_category"
-                android:title="Po kategoriji" />
+                android:title="Po podnaslovu" />
         </menu>
 
     </item>

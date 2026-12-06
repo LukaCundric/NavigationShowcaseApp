@@ -1,4 +1,3 @@
-
 package si.mojglas.navigationshowcaseapp;
 
 import android.content.Intent;
@@ -17,6 +16,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.appbar.AppBarLayout;
@@ -26,11 +27,16 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import si.mojglas.navigationshowcaseapp.adapter.CarouselAdapter;
 import si.mojglas.navigationshowcaseapp.adapter.ViewPagerAdapter;
+import si.mojglas.navigationshowcaseapp.model.TechItem;
+import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Gradniki glavnega zaslona
     DrawerLayout drawerLayout;
     NavigationView navigationView;
     MaterialToolbar toolbar;
@@ -39,14 +45,16 @@ public class MainActivity extends AppCompatActivity {
     ViewPager2 viewPager;
     FloatingActionButton fabAdd;
 
-    // Navigacijski gumb
+    // Carousel
+    RecyclerView recyclerViewCarousel;
+    CarouselAdapter carouselAdapter;
+
     ActionBarDrawerToggle drawerToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Preberemo shranjeno nastavitev teme
         SharedPreferences preferences =
                 getSharedPreferences("UserNavigationSettings", MODE_PRIVATE);
 
@@ -55,14 +63,12 @@ public class MainActivity extends AppCompatActivity {
                 androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
         );
 
-        // Uporabimo shranjeno temo pred prikazom zaslona
         androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(savedTheme);
 
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_main);
 
-        // Povezava Java gradnikov z XML
         drawerLayout = findViewById(R.id.drawerLayout);
         navigationView = findViewById(R.id.navigationView);
         toolbar = findViewById(R.id.toolbar);
@@ -71,7 +77,9 @@ public class MainActivity extends AppCompatActivity {
         viewPager = findViewById(R.id.viewPager);
         fabAdd = findViewById(R.id.fabAdd);
 
-        // Ureditev sistemskih robov zaslona
+        // Povezava RecyclerView za carousel
+        recyclerViewCarousel = findViewById(R.id.recyclerViewCarousel);
+
         ViewCompat.setOnApplyWindowInsetsListener(
                 drawerLayout, (v, insets) -> {
 
@@ -97,10 +105,8 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
-        // Nastavitev Toolbar
         setSupportActionBar(toolbar);
 
-        // Nastavitev navigacijskega predala
         drawerToggle = new ActionBarDrawerToggle(
                 this,
                 drawerLayout,
@@ -112,13 +118,13 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout.addDrawerListener(drawerToggle);
         drawerToggle.syncState();
 
-        // Nastavitev zavihkov in fragmentov
         setupViewPager();
 
-        // Nastavitev navigacijskega predala
+        // Nastavitev vrtiljaka
+        setupCarousel();
+
         setupNavigation();
 
-        // Gumb za dodajanje
         fabAdd.setOnClickListener(v -> odpriDodajanje());
     }
 
@@ -150,13 +156,101 @@ public class MainActivity extends AppCompatActivity {
                 }).attach();
     }
 
+    // Nastavitev vodoravnega vrtiljaka
+    private void setupCarousel() {
+
+        List<TechItem> carouselItems = new ArrayList<>();
+
+        // Pet začetnih komponent iz aplikacije
+        carouselItems.add(new TechItem(
+                "Procesor (CPU)",
+                "Osrednja procesna enota",
+                "Osrednja procesna enota, ki izvaja ukaze in obdeluje podatke.",
+                "Komponente",
+                "Procesor je pogosto imenovan tudi možgani računalnika.",
+                android.R.drawable.ic_menu_manage
+        ));
+
+        carouselItems.add(new TechItem(
+                "Grafična kartica (GPU)",
+                "Obdelava grafike",
+                "Komponenta za obdelavo grafike, slik in videoposnetkov.",
+                "Komponente",
+                "Grafična kartica je pomembna pri igranju iger in obdelavi videa.",
+                android.R.drawable.ic_menu_view
+        ));
+
+        carouselItems.add(new TechItem(
+                "Delovni pomnilnik (RAM)",
+                "Začasni pomnilnik",
+                "Začasno shranjuje podatke in programe, ki jih računalnik uporablja.",
+                "Komponente",
+                "Več RAM-a omogoča hkratno uporabo več programov.",
+                android.R.drawable.ic_menu_info_details
+        ));
+
+        carouselItems.add(new TechItem(
+                "Trdi disk (HDD)",
+                "Magnetno shranjevanje",
+                "Magnetni medij za trajno shranjevanje podatkov.",
+                "Komponente",
+                "HDD vsebuje mehanske in gibljive dele.",
+                android.R.drawable.ic_menu_save
+        ));
+
+        carouselItems.add(new TechItem(
+                "SSD disk",
+                "Hitro shranjevanje",
+                "Hitri pomnilniški pogon za shranjevanje podatkov brez gibljivih delov.",
+                "Komponente",
+                "SSD je praviloma hitrejši od klasičnega HDD-ja.",
+                android.R.drawable.ic_menu_upload
+        ));
+
+        // Preverimo, ali so bili začetni elementi urejeni
+        List<TechItem> savedItems =
+                TechItemStorage.getItems(this);
+
+        for (int i = 0; i < carouselItems.size(); i++) {
+
+            TechItem defaultItem = carouselItems.get(i);
+
+            for (TechItem savedItem : savedItems) {
+
+                if (savedItem.getOriginalTitle() != null
+                        && savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    carouselItems.set(i, savedItem);
+                    break;
+                }
+            }
+        }
+
+        // Nastavimo vodoravno pomikanje
+        recyclerViewCarousel.setLayoutManager(
+                new LinearLayoutManager(
+                        this,
+                        LinearLayoutManager.HORIZONTAL,
+                        false
+                )
+        );
+
+        // Povežemo adapter
+        carouselAdapter = new CarouselAdapter(
+                this,
+                carouselItems
+        );
+
+        recyclerViewCarousel.setAdapter(carouselAdapter);
+    }
+
     // Ustvarjanje menija v zgornji orodni vrstici
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
 
         getMenuInflater().inflate(R.menu.options_menu, menu);
 
-        // Nastavitev iskalnika
         MenuItem searchItem = menu.findItem(R.id.action_search);
 
         SearchView searchView =
@@ -220,7 +314,7 @@ public class MainActivity extends AppCompatActivity {
 
         } else if (id == R.id.sort_category) {
 
-            shraniRazvrscanje("category", "Razvrščanje po kategoriji");
+            shraniRazvrscanje("subtitle", "Razvrščanje po podnaslovu");
             return true;
 
         } else if (id == R.id.display_list) {
@@ -264,7 +358,6 @@ public class MainActivity extends AppCompatActivity {
 
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
 
-        // Osvežimo zaslon
         recreate();
     }
 
@@ -280,11 +373,10 @@ public class MainActivity extends AppCompatActivity {
 
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
 
-        // Ponovno ustvarimo aktivnost, da se uporabi nova nastavitev
         recreate();
     }
 
-    // Začasna povezava gumba za dodajanje
+    // Odpiranje obrazca za dodajanje
     private void odpriDodajanje() {
 
         Intent intent = new Intent(
@@ -369,7 +461,6 @@ public class MainActivity extends AppCompatActivity {
 
             } else if (id == R.id.nav_share) {
 
-                // Ustvarimo Intent za deljenje
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
 
                 shareIntent.setType("text/plain");
@@ -394,7 +485,6 @@ public class MainActivity extends AppCompatActivity {
                 prikaziOProgramu();
             }
 
-            // Zapremo navigacijski predal
             drawerLayout.closeDrawers();
 
             return true;

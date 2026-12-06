@@ -88,6 +88,7 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
             Intent intent = new Intent(context, DetailActivity.class);
 
             intent.putExtra("title", item.getTitle());
+            intent.putExtra("originalTitle", item.getOriginalTitle());
             intent.putExtra("subtitle", item.getSubtitle());
             intent.putExtra("description", item.getDescription());
             intent.putExtra("category", item.getCategory());
@@ -229,21 +230,39 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
     }
 
     // Preverimo, ali je element uporabniško dodan
+
     private boolean jeUporabniskiElement(TechItem item) {
 
-        List<TechItem> savedItems =
-                TechItemStorage.getItems(context);
+        String[] defaultTitles = {
+                "Procesor (CPU)",
+                "Grafična kartica (GPU)",
+                "Delovni pomnilnik (RAM)",
+                "Trdi disk (HDD)",
+                "SSD disk",
+                "Java",
+                "Python",
+                "C++",
+                "JavaScript",
+                "Kotlin",
+                "Windows 11",
+                "Linux",
+                "Android",
+                "macOS",
+                "Ubuntu"
+        };
 
-        for (TechItem savedItem : savedItems) {
+        String originalTitle = item.getOriginalTitle();
 
-            if (savedItem.getTitle().equals(item.getTitle())
-                    || savedItem.getOriginalTitle().equals(item.getOriginalTitle())) {
-                return true;
+        for (String defaultTitle : defaultTitles) {
+
+            if (defaultTitle.equals(originalTitle)) {
+                return false;
             }
         }
 
-        return false;
+        return true;
     }
+
 
     private void prikaziSporocilo(String message) {
         Toast.makeText(

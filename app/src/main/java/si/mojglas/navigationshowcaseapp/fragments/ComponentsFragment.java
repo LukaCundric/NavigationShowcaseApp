@@ -20,6 +20,7 @@ import si.mojglas.navigationshowcaseapp.R;
 import si.mojglas.navigationshowcaseapp.adapter.ItemAdapter;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
 import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
+import si.mojglas.navigationshowcaseapp.utils.ItemSortHelper;
 
 public class ComponentsFragment extends Fragment {
 
@@ -119,7 +120,6 @@ public class ComponentsFragment extends Fragment {
     }
 
     // Ponovno naložimo vse elemente
-
     private void osveziSeznam() {
 
         if (items == null || adapter == null) {
@@ -131,6 +131,7 @@ public class ComponentsFragment extends Fragment {
         List<TechItem> savedItems =
                 TechItemStorage.getItems(requireContext());
 
+        // Dodamo začetne elemente in njihove shranjene spremembe
         for (TechItem defaultItem : defaultItems) {
 
             TechItem displayedItem = defaultItem;
@@ -148,7 +149,7 @@ public class ComponentsFragment extends Fragment {
             items.add(displayedItem);
         }
 
-        // Dodamo še elemente, ki jih je ustvaril uporabnik.
+        // Dodamo še elemente, ki jih je ustvaril uporabnik
         for (TechItem savedItem : savedItems) {
 
             if ("Komponente".equals(savedItem.getCategory())) {
@@ -171,9 +172,12 @@ public class ComponentsFragment extends Fragment {
             }
         }
 
+        // Razvrstimo elemente glede na izbrano nastavitev
+        ItemSortHelper.sortItems(requireContext(), items);
+
+        // Posodobimo prikaz
         adapter.updateList(items);
     }
-
 
     // Nastavitev seznama ali mreže
     private void nastaviPrikaz() {
