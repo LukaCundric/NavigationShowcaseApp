@@ -119,34 +119,61 @@ public class ComponentsFragment extends Fragment {
     }
 
     // Ponovno naložimo vse elemente
+
     private void osveziSeznam() {
 
         if (items == null || adapter == null) {
             return;
         }
 
-        // Počistimo trenutni seznam
         items.clear();
 
-        // Dodamo začetne komponente
-        items.addAll(defaultItems);
-
-        // Preberemo shranjene elemente
         List<TechItem> savedItems =
                 TechItemStorage.getItems(requireContext());
 
-        // Dodamo samo elemente kategorije Komponente
-        for (TechItem item : savedItems) {
+        for (TechItem defaultItem : defaultItems) {
 
-            if ("Komponente".equals(item.getCategory())) {
-                items.add(item);
+            TechItem displayedItem = defaultItem;
+
+            for (TechItem savedItem : savedItems) {
+
+                if (savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    displayedItem = savedItem;
+                    break;
+                }
+            }
+
+            items.add(displayedItem);
+        }
+
+        // Dodamo še elemente, ki jih je ustvaril uporabnik.
+        for (TechItem savedItem : savedItems) {
+
+            if ("Komponente".equals(savedItem.getCategory())) {
+
+                boolean isDefaultItem = false;
+
+                for (TechItem defaultItem : defaultItems) {
+
+                    if (savedItem.getOriginalTitle().equals(
+                            defaultItem.getTitle())) {
+
+                        isDefaultItem = true;
+                        break;
+                    }
+                }
+
+                if (!isDefaultItem) {
+                    items.add(savedItem);
+                }
             }
         }
 
-        // ZELO POMEMBNO:
-        // Posodobimo tudi notranji seznam adapterja
         adapter.updateList(items);
     }
+
 
     // Nastavitev seznama ali mreže
     private void nastaviPrikaz() {

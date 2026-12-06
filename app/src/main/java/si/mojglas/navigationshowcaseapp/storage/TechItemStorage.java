@@ -17,22 +17,18 @@ public class TechItemStorage {
     private static final String PREFS_NAME = "TechItemStorage";
     private static final String KEY_ITEMS = "custom_items";
 
-    // Pridobimo SharedPreferences
     private static SharedPreferences getPreferences(Context context) {
-
         return context.getSharedPreferences(
                 PREFS_NAME,
                 Context.MODE_PRIVATE
         );
     }
 
-    // Shranimo seznam elementov
     public static void saveItems(Context context, List<TechItem> items) {
 
         JSONArray jsonArray = new JSONArray();
 
         try {
-
             for (TechItem item : items) {
 
                 JSONObject object = new JSONObject();
@@ -43,6 +39,7 @@ public class TechItemStorage {
                 object.put("category", item.getCategory());
                 object.put("extraInfo", item.getExtraInfo());
                 object.put("icon", item.getIcon());
+                object.put("originalTitle", item.getOriginalTitle());
 
                 jsonArray.put(object);
             }
@@ -57,7 +54,6 @@ public class TechItemStorage {
         }
     }
 
-    // Preberemo vse shranjene elemente
     public static List<TechItem> getItems(Context context) {
 
         List<TechItem> items = new ArrayList<>();
@@ -66,7 +62,6 @@ public class TechItemStorage {
                 .getString(KEY_ITEMS, "[]");
 
         try {
-
             JSONArray jsonArray = new JSONArray(json);
 
             for (int i = 0; i < jsonArray.length(); i++) {
@@ -82,6 +77,13 @@ public class TechItemStorage {
                         object.optInt("icon", android.R.drawable.ic_menu_info_details)
                 );
 
+                item.setOriginalTitle(
+                        object.optString(
+                                "originalTitle",
+                                item.getTitle()
+                        )
+                );
+
                 items.add(item);
             }
 
@@ -92,17 +94,17 @@ public class TechItemStorage {
         return items;
     }
 
-    // Dodamo nov element
     public static void addItem(Context context, TechItem item) {
 
         List<TechItem> items = getItems(context);
+
+        item.setOriginalTitle(item.getTitle());
 
         items.add(item);
 
         saveItems(context, items);
     }
 
-    // Uredimo obstoječi element
     public static boolean updateItem(
             Context context,
             String originalTitle,
@@ -110,22 +112,26 @@ public class TechItemStorage {
 
         List<TechItem> items = getItems(context);
 
+        updatedItem.setOriginalTitle(originalTitle);
+
         for (int i = 0; i < items.size(); i++) {
 
-            if (items.get(i).getTitle().equals(originalTitle)) {
+            if (items.get(i).getOriginalTitle().equals(originalTitle)) {
 
                 items.set(i, updatedItem);
-
                 saveItems(context, items);
 
                 return true;
             }
         }
 
-        return false;
+        // Začetni element še ni shranjen, zato shranimo njegovo spremembo.
+        items.add(updatedItem);
+        saveItems(context, items);
+
+        return true;
     }
 
-    // Izbrišemo element
     public static boolean deleteItem(Context context, String title) {
 
         List<TechItem> items = getItems(context);
@@ -134,12 +140,11 @@ public class TechItemStorage {
 
         for (int i = 0; i < items.size(); i++) {
 
-            if (items.get(i).getTitle().equals(title)) {
+            if (items.get(i).getTitle().equals(title)
+                    || items.get(i).getOriginalTitle().equals(title)) {
 
                 items.remove(i);
-
                 removed = true;
-
                 break;
             }
         }
@@ -151,7 +156,6 @@ public class TechItemStorage {
         return removed;
     }
 
-    // Izbrišemo vse uporabniško dodane elemente
     public static void deleteAllItems(Context context) {
 
         getPreferences(context)

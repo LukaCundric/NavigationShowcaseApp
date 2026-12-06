@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/context_edit"
+        android:title="Uredi" />
+
+    <item
+        android:id="@+id/context_delete"
+        android:title="Izbriši" />
+
+    <item
+        android:id="@+id/context_favorite"
+        android:title="Dodaj/Odstrani iz priljubljenih" />
+
+    <item
+        android:id="@+id/context_share"
+        android:title="Deli" />
+
+    <item
+        android:id="@+id/context_copy"
+        android:title="Kopiraj" />
+
+</menu>

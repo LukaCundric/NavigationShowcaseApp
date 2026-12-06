@@ -1,11 +1,13 @@
 package si.mojglas.navigationshowcaseapp;
 
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import si.mojglas.navigationshowcaseapp.model.TechItem;
@@ -13,16 +15,24 @@ import si.mojglas.navigationshowcaseapp.utils.FavoriteManager;
 
 public class DetailActivity extends AppCompatActivity {
 
-    TextView txtDetailTitle;
-    TextView txtDetailDescription;
-    ImageView imgDetailIcon;
-    Button btnFavorite;
+    private TextView txtDetailTitle;
+    private TextView txtDetailSubtitle;
+    private TextView txtDetailCategory;
+    private TextView txtDetailDescription;
+    private TextView txtDetailExtraInfo;
 
-    FavoriteManager favoriteManager;
+    private ImageView imgDetailIcon;
+    private Button btnFavorite;
 
-    String title;
-    String description;
-    int icon;
+    private FavoriteManager favoriteManager;
+
+    private String title;
+    private String subtitle;
+    private String category;
+    private String description;
+    private String extraInfo;
+
+    private int icon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,18 +40,32 @@ public class DetailActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_detail);
 
-        // Povezava gradnikov z XML
+        // Navigacija nazaj
+        ActionBar actionBar = getSupportActionBar();
+
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+            actionBar.setTitle("Podrobnosti");
+        }
+
+        // Povezava gradnikov
         txtDetailTitle = findViewById(R.id.txtDetailTitle);
+        txtDetailSubtitle = findViewById(R.id.txtDetailSubtitle);
+        txtDetailCategory = findViewById(R.id.txtDetailCategory);
         txtDetailDescription = findViewById(R.id.txtDetailDescription);
+        txtDetailExtraInfo = findViewById(R.id.txtDetailExtraInfo);
+
         imgDetailIcon = findViewById(R.id.imgDetailIcon);
         btnFavorite = findViewById(R.id.btnFavorite);
 
-        // Ustvarimo upravljalnik priljubljenih
         favoriteManager = new FavoriteManager(this);
 
-        // Preberemo podatke iz prejšnjega zaslona
+        // Preberemo podatke iz Intenta
         title = getIntent().getStringExtra("title");
+        subtitle = getIntent().getStringExtra("subtitle");
+        category = getIntent().getStringExtra("category");
         description = getIntent().getStringExtra("description");
+        extraInfo = getIntent().getStringExtra("extraInfo");
 
         icon = getIntent().getIntExtra(
                 "icon",
@@ -49,20 +73,11 @@ public class DetailActivity extends AppCompatActivity {
         );
 
         // Prikaz podatkov
-        if (title != null) {
-            txtDetailTitle.setText(title);
-        }
+        prikaziPodatke();
 
-        if (description != null) {
-            txtDetailDescription.setText(description);
-        }
-
-        imgDetailIcon.setImageResource(icon);
-
-        // Posodobimo napis gumba
+        // Gumb za priljubljene
         updateFavoriteButton();
 
-        // Klik na gumb za priljubljene
         btnFavorite.setOnClickListener(v -> {
 
             if (favoriteManager.isFavorite(title)) {
@@ -79,7 +94,10 @@ public class DetailActivity extends AppCompatActivity {
 
                 TechItem item = new TechItem(
                         title,
+                        subtitle,
                         description,
+                        category,
+                        extraInfo,
                         icon
                 );
 
@@ -96,16 +114,50 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    // Posodobitev besedila gumba
+    // Prikaz vseh podatkov tehnologije
+    private void prikaziPodatke() {
+
+        txtDetailTitle.setText(
+                title != null ? title : "Neznana tehnologija"
+        );
+
+        txtDetailSubtitle.setText(
+                subtitle != null && !subtitle.isEmpty()
+                        ? subtitle : "Brez podnaslova"
+        );
+
+        txtDetailCategory.setText(
+                category != null && !category.isEmpty()
+                        ? category : "Ni določeno"
+        );
+
+        txtDetailDescription.setText(
+                description != null && !description.isEmpty()
+                        ? description : "Opis ni na voljo."
+        );
+
+        txtDetailExtraInfo.setText(
+                extraInfo != null && !extraInfo.isEmpty()
+                        ? extraInfo : "Dodatne informacije niso na voljo."
+        );
+
+        imgDetailIcon.setImageResource(icon);
+    }
+
+    // Posodobitev gumba priljubljenih
     private void updateFavoriteButton() {
 
         if (favoriteManager.isFavorite(title)) {
-
             btnFavorite.setText("Odstrani iz priljubljenih");
-
         } else {
-
             btnFavorite.setText("Dodaj med priljubljene");
         }
+    }
+
+    // Navigacija nazaj
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

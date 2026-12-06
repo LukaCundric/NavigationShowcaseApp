@@ -25,7 +25,9 @@ public class AddEditActivity extends AppCompatActivity {
     private Button btnCancel;
 
     private boolean isEditMode = false;
+
     private String originalTitle;
+    private int originalIcon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +35,6 @@ public class AddEditActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_add_edit);
 
-        // Povezava gradnikov
         etTitle = findViewById(R.id.etTitle);
         etSubtitle = findViewById(R.id.etSubtitle);
         etDescription = findViewById(R.id.etDescription);
@@ -44,7 +45,6 @@ public class AddEditActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
         btnCancel = findViewById(R.id.btnCancel);
 
-        // Možnosti kategorij
         String[] categories = {
                 "Komponente",
                 "Programski jeziki",
@@ -63,38 +63,35 @@ public class AddEditActivity extends AppCompatActivity {
 
         spCategory.setAdapter(adapter);
 
-        // Preverimo, ali urejamo obstoječi element
         isEditMode = getIntent().getBooleanExtra("edit_mode", false);
 
         if (isEditMode) {
             nastaviUrejanje();
         }
 
-        // Gumb za shranjevanje
         btnSave.setOnClickListener(v -> shraniElement());
 
-        // Gumb za preklic
         btnCancel.setOnClickListener(v -> finish());
     }
 
-    // Napolnimo obrazec s podatki elementa
+    // Napolnimo obrazec s podatki
     private void nastaviUrejanje() {
 
-        originalTitle = getIntent().getStringExtra("title");
+        originalTitle = getIntent().getStringExtra("originalTitle");
 
-        etTitle.setText(originalTitle);
+        if (originalTitle == null || originalTitle.isEmpty()) {
+            originalTitle = getIntent().getStringExtra("title");
+        }
 
-        etSubtitle.setText(
-                getIntent().getStringExtra("subtitle")
+        originalIcon = getIntent().getIntExtra(
+                "icon",
+                android.R.drawable.ic_menu_info_details
         );
 
-        etDescription.setText(
-                getIntent().getStringExtra("description")
-        );
-
-        etExtraInfo.setText(
-                getIntent().getStringExtra("extraInfo")
-        );
+        etTitle.setText(getIntent().getStringExtra("title"));
+        etSubtitle.setText(getIntent().getStringExtra("subtitle"));
+        etDescription.setText(getIntent().getStringExtra("description"));
+        etExtraInfo.setText(getIntent().getStringExtra("extraInfo"));
 
         String category = getIntent().getStringExtra("category");
 
@@ -124,7 +121,6 @@ public class AddEditActivity extends AppCompatActivity {
 
         String category = spCategory.getSelectedItem().toString();
 
-        // Preverjanje obveznih polj
         if (title.isEmpty()) {
             etTitle.setError("Vnesi ime tehnologije");
             etTitle.requestFocus();
@@ -149,19 +145,21 @@ public class AddEditActivity extends AppCompatActivity {
             return;
         }
 
-        // Ustvarimo objekt
+        int icon = isEditMode
+                ? originalIcon
+                : android.R.drawable.ic_menu_info_details;
+
         TechItem item = new TechItem(
                 title,
                 subtitle,
                 description,
                 category,
                 extraInfo,
-                android.R.drawable.ic_menu_info_details
+                icon
         );
 
         if (isEditMode) {
 
-            // Posodobimo obstoječi element
             boolean updated = TechItemStorage.updateItem(
                     this,
                     originalTitle,
@@ -183,14 +181,13 @@ public class AddEditActivity extends AppCompatActivity {
 
                 Toast.makeText(
                         this,
-                        "Elementa ni bilo mogoče najti.",
+                        "Elementa ni bilo mogoče posodobiti.",
                         Toast.LENGTH_SHORT
                 ).show();
             }
 
         } else {
 
-            // Dodamo nov element
             TechItemStorage.addItem(this, item);
 
             Toast.makeText(

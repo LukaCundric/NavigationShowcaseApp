@@ -116,6 +116,7 @@ public class SystemsFragment extends Fragment {
     }
 
     // Ponovno naložimo vse elemente
+
     private void osveziSeznam() {
 
         if (items == null || adapter == null) {
@@ -124,24 +125,55 @@ public class SystemsFragment extends Fragment {
 
         items.clear();
 
-        // Dodamo začetne operacijske sisteme
-        items.addAll(defaultItems);
-
-        // Preberemo shranjene elemente
         List<TechItem> savedItems =
                 TechItemStorage.getItems(requireContext());
 
-        // Dodamo samo operacijske sisteme
-        for (TechItem item : savedItems) {
+        // Prikažemo začetne operacijske sisteme.
+        // Upoštevamo njihove shranjene spremembe.
+        for (TechItem defaultItem : defaultItems) {
 
-            if ("Operacijski sistemi".equals(item.getCategory())) {
-                items.add(item);
+            TechItem displayedItem = defaultItem;
+
+            for (TechItem savedItem : savedItems) {
+
+                if (savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    displayedItem = savedItem;
+                    break;
+                }
+            }
+
+            if ("Operacijski sistemi".equals(displayedItem.getCategory())) {
+                items.add(displayedItem);
             }
         }
 
-        // Posodobimo notranji seznam adapterja
+        // Dodamo nove operacijske sisteme.
+        for (TechItem savedItem : savedItems) {
+
+            boolean isDefaultItem = false;
+
+            for (TechItem defaultItem : defaultItems) {
+
+                if (savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    isDefaultItem = true;
+                    break;
+                }
+            }
+
+            if (!isDefaultItem
+                    && "Operacijski sistemi".equals(savedItem.getCategory())) {
+
+                items.add(savedItem);
+            }
+        }
+
         adapter.updateList(items);
     }
+
 
     // Nastavitev seznama ali mreže
     private void nastaviPrikaz() {

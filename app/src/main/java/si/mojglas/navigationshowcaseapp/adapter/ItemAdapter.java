@@ -1,13 +1,19 @@
 package si.mojglas.navigationshowcaseapp.adapter;
 
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.view.LayoutInflater;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,9 +21,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import si.mojglas.navigationshowcaseapp.AddEditActivity;
 import si.mojglas.navigationshowcaseapp.DetailActivity;
 import si.mojglas.navigationshowcaseapp.R;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
+import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
+import si.mojglas.navigationshowcaseapp.utils.FavoriteManager;
 
 public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder> {
 
@@ -26,11 +35,8 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
     private Context context;
 
     public ItemAdapter(Context context, List<TechItem> itemList) {
-
         this.context = context;
-
         this.itemList = new ArrayList<>(itemList);
-
         this.originalList = new ArrayList<>(itemList);
     }
 
@@ -53,50 +59,198 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
 
         TechItem item = itemList.get(position);
 
-        // Prikaz podatkov tehnologije
         holder.txtTitle.setText(item.getTitle());
         holder.txtDescription.setText(item.getDescription());
         holder.imgIcon.setImageResource(item.getIcon());
 
-        // Preberemo shranjeno velikost pisave
+        // Velikost pisave
         SharedPreferences preferences = context.getSharedPreferences(
                 "UserNavigationSettings",
                 Context.MODE_PRIVATE
         );
 
-        String fontSize = preferences.getString(
-                "font_size",
-                "medium"
-        );
+        String fontSize = preferences.getString("font_size", "medium");
 
-        // Nastavimo velikost naslova in opisa
         if (fontSize.equals("small")) {
-
             holder.txtTitle.setTextSize(16);
             holder.txtDescription.setTextSize(12);
-
         } else if (fontSize.equals("large")) {
-
             holder.txtTitle.setTextSize(22);
             holder.txtDescription.setTextSize(17);
-
         } else {
-
             holder.txtTitle.setTextSize(18);
             holder.txtDescription.setTextSize(14);
         }
 
-        // Klik na element odpre podrobnosti
+        // Klik odpre podrobnosti
         holder.itemView.setOnClickListener(v -> {
 
             Intent intent = new Intent(context, DetailActivity.class);
 
             intent.putExtra("title", item.getTitle());
+            intent.putExtra("subtitle", item.getSubtitle());
             intent.putExtra("description", item.getDescription());
+            intent.putExtra("category", item.getCategory());
+            intent.putExtra("extraInfo", item.getExtraInfo());
             intent.putExtra("icon", item.getIcon());
 
             context.startActivity(intent);
         });
+
+        // Kontekstni meni
+        holder.itemView.setOnCreateContextMenuListener((menu, v, menuInfo) -> {
+
+            MenuInflater inflater = new MenuInflater(context);
+            inflater.inflate(R.menu.context_menu, menu);
+
+            FavoriteManager favoriteManager = new FavoriteManager(context);
+
+            MenuItem favoriteMenuItem =
+                    menu.findItem(R.id.context_favorite);
+
+            if (favoriteManager.isFavorite(item.getTitle())) {
+                favoriteMenuItem.setTitle("Odstrani iz priljubljenih");
+            } else {
+                favoriteMenuItem.setTitle("Dodaj med priljubljene");
+            }
+
+            // UREJANJE - omogočeno tudi za začetne elemente
+            menu.findItem(R.id.context_edit).setOnMenuItemClickListener(menuItem -> {
+
+                Intent intent = new Intent(context, AddEditActivity.class);
+
+                intent.putExtra("edit_mode", true);
+                intent.putExtra("title", item.getTitle());
+                intent.putExtra("originalTitle", item.getOriginalTitle());
+                intent.putExtra("subtitle", item.getSubtitle());
+                intent.putExtra("description", item.getDescription());
+                intent.putExtra("category", item.getCategory());
+                intent.putExtra("extraInfo", item.getExtraInfo());
+                intent.putExtra("icon", item.getIcon());
+
+                context.startActivity(intent);
+
+                return true;
+            });
+
+            // BRISANJE - začetnih elementov še vedno ne brišemo
+            menu.findItem(R.id.context_delete).setOnMenuItemClickListener(menuItem -> {
+
+                if (!jeUporabniskiElement(item)) {
+                    prikaziSporocilo("Začetnih elementov ni mogoče izbrisati.");
+                    return true;
+                }
+
+                new AlertDialog.Builder(context)
+                        .setTitle("Izbriši tehnologijo")
+                        .setMessage("Ali res želiš izbrisati " + item.getTitle() + "?")
+                        .setNegativeButton("Prekliči", null)
+                        .setPositiveButton("Izbriši", (dialog, which) -> {
+
+                            TechItemStorage.deleteItem(
+                                    context,
+                                    item.getTitle()
+                            );
+
+                            int currentPosition =
+                                    holder.getBindingAdapterPosition();
+
+                            if (currentPosition != RecyclerView.NO_POSITION) {
+                                itemList.remove(currentPosition);
+                                originalList.remove(item);
+                                notifyItemRemoved(currentPosition);
+                            }
+
+                            favoriteManager.removeFavorite(item.getTitle());
+
+                            prikaziSporocilo("Tehnologija je izbrisana.");
+                        })
+                        .show();
+
+                return true;
+            });
+
+            // PRILJUBLJENI
+            menu.findItem(R.id.context_favorite).setOnMenuItemClickListener(menuItem -> {
+
+                if (favoriteManager.isFavorite(item.getTitle())) {
+                    favoriteManager.removeFavorite(item.getTitle());
+                    prikaziSporocilo("Odstranjeno iz priljubljenih.");
+                } else {
+                    favoriteManager.addFavorite(item);
+                    prikaziSporocilo("Dodano med priljubljene.");
+                }
+
+                return true;
+            });
+
+            // DELJENJE
+            menu.findItem(R.id.context_share).setOnMenuItemClickListener(menuItem -> {
+
+                String shareText =
+                        item.getTitle() + "\n\n" +
+                                item.getDescription();
+
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+
+                context.startActivity(
+                        Intent.createChooser(shareIntent, "Deli tehnologijo")
+                );
+
+                return true;
+            });
+
+            // KOPIRANJE
+            menu.findItem(R.id.context_copy).setOnMenuItemClickListener(menuItem -> {
+
+                ClipboardManager clipboard =
+                        (ClipboardManager) context.getSystemService(
+                                Context.CLIPBOARD_SERVICE
+                        );
+
+                String copyText =
+                        item.getTitle() + "\n" +
+                                item.getDescription();
+
+                ClipData clip = ClipData.newPlainText(
+                        "Tehnologija",
+                        copyText
+                );
+
+                clipboard.setPrimaryClip(clip);
+
+                prikaziSporocilo("Podatki so kopirani.");
+
+                return true;
+            });
+        });
+    }
+
+    // Preverimo, ali je element uporabniško dodan
+    private boolean jeUporabniskiElement(TechItem item) {
+
+        List<TechItem> savedItems =
+                TechItemStorage.getItems(context);
+
+        for (TechItem savedItem : savedItems) {
+
+            if (savedItem.getTitle().equals(item.getTitle())
+                    || savedItem.getOriginalTitle().equals(item.getOriginalTitle())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void prikaziSporocilo(String message) {
+        Toast.makeText(
+                context,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 
     @Override
@@ -104,27 +258,23 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
         return itemList.size();
     }
 
-    // Posodobitev seznama po iskanju
     public void updateList(List<TechItem> newList) {
 
         itemList.clear();
-
         itemList.addAll(newList);
 
+        originalList.clear();
+        originalList.addAll(newList);
+
         notifyDataSetChanged();
     }
 
-    // Ponastavitev na vse elemente
     public void resetList() {
-
         itemList.clear();
-
         itemList.addAll(originalList);
-
         notifyDataSetChanged();
     }
 
-    // Osvežitev prikaza elementov
     public void refreshList() {
         notifyDataSetChanged();
     }

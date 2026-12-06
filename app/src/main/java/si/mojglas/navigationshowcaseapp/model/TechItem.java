@@ -2,36 +2,20 @@ package si.mojglas.navigationshowcaseapp.model;
 
 public class TechItem {
 
-    // Ime tehnologije
     private String title;
-
-    // Podnaslov tehnologije
     private String subtitle;
-
-    // Opis tehnologije
     private String description;
-
-    // Kategorija tehnologije
     private String category;
-
-    // Dodatne informacije
     private String extraInfo;
-
-    // Simbol oziroma ikona
     private int icon;
 
-    // Stari konstruktor - ohranimo združljivost z obstoječo kodo
-    public TechItem(String title, String description, int icon) {
+    // Prvotno ime elementa, ki ga uporabimo pri urejanju
+    private String originalTitle;
 
-        this.title = title;
-        this.subtitle = "";
-        this.description = description;
-        this.category = "";
-        this.extraInfo = "";
-        this.icon = icon;
+    public TechItem(String title, String description, int icon) {
+        this(title, "", description, "", "", icon);
     }
 
-    // Novi konstruktor za dodajanje in urejanje
     public TechItem(
             String title,
             String subtitle,
@@ -46,9 +30,8 @@ public class TechItem {
         this.category = category;
         this.extraInfo = extraInfo;
         this.icon = icon;
+        this.originalTitle = title;
     }
-
-    // Getterji
 
     public String getTitle() {
         return title;
@@ -74,7 +57,9 @@ public class TechItem {
         return icon;
     }
 
-    // Setterji
+    public String getOriginalTitle() {
+        return originalTitle;
+    }
 
     public void setTitle(String title) {
         this.title = title;
@@ -98,5 +83,9 @@ public class TechItem {
 
     public void setIcon(int icon) {
         this.icon = icon;
+    }
+
+    public void setOriginalTitle(String originalTitle) {
+        this.originalTitle = originalTitle;
     }
 }

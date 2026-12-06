@@ -116,6 +116,7 @@ public class LanguagesFragment extends Fragment {
     }
 
     // Ponovno naložimo vse elemente
+
     private void osveziSeznam() {
 
         if (items == null || adapter == null) {
@@ -124,24 +125,55 @@ public class LanguagesFragment extends Fragment {
 
         items.clear();
 
-        // Dodamo začetne programske jezike
-        items.addAll(defaultItems);
-
-        // Preberemo shranjene elemente
         List<TechItem> savedItems =
                 TechItemStorage.getItems(requireContext());
 
-        // Dodamo samo programske jezike
-        for (TechItem item : savedItems) {
+        // Najprej prikažemo začetne jezike.
+        // Če je bil jezik urejen, prikažemo shranjeno različico.
+        for (TechItem defaultItem : defaultItems) {
 
-            if ("Programski jeziki".equals(item.getCategory())) {
-                items.add(item);
+            TechItem displayedItem = defaultItem;
+
+            for (TechItem savedItem : savedItems) {
+
+                if (savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    displayedItem = savedItem;
+                    break;
+                }
+            }
+
+            if ("Programski jeziki".equals(displayedItem.getCategory())) {
+                items.add(displayedItem);
             }
         }
 
-        // Posodobimo notranji seznam adapterja
+        // Dodamo še nove jezike, ki jih je ustvaril uporabnik.
+        for (TechItem savedItem : savedItems) {
+
+            boolean isDefaultItem = false;
+
+            for (TechItem defaultItem : defaultItems) {
+
+                if (savedItem.getOriginalTitle().equals(
+                        defaultItem.getTitle())) {
+
+                    isDefaultItem = true;
+                    break;
+                }
+            }
+
+            if (!isDefaultItem
+                    && "Programski jeziki".equals(savedItem.getCategory())) {
+
+                items.add(savedItem);
+            }
+        }
+
         adapter.updateList(items);
     }
+
 
     // Nastavitev seznama ali mreže
     private void nastaviPrikaz() {
