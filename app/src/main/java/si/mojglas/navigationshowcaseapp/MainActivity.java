@@ -11,13 +11,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
-import com.google.android.material.tabs.TabLayoutMediator;
-import si.mojglas.navigationshowcaseapp.adapter.ViewPagerAdapter;
 
+import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
+
+import si.mojglas.navigationshowcaseapp.adapter.ViewPagerAdapter;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
     DrawerLayout drawerLayout;
     NavigationView navigationView;
     MaterialToolbar toolbar;
+    AppBarLayout appBarLayout;
     TabLayout tabLayout;
     ViewPager2 viewPager;
     FloatingActionButton fabAdd;
@@ -44,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout = findViewById(R.id.drawerLayout);
         navigationView = findViewById(R.id.navigationView);
         toolbar = findViewById(R.id.toolbar);
+        appBarLayout = findViewById(R.id.appBarLayout);
         tabLayout = findViewById(R.id.tabLayout);
         viewPager = findViewById(R.id.viewPager);
         fabAdd = findViewById(R.id.fabAdd);
@@ -56,9 +60,18 @@ public class MainActivity extends AppCompatActivity {
                             WindowInsetsCompat.Type.systemBars()
                     );
 
+                    // Zgornji odmik za Toolbar in AppBarLayout
+                    appBarLayout.setPadding(
+                            0,
+                            systemBars.top,
+                            0,
+                            0
+                    );
+
+                    // Levi, desni in spodnji odmik glavnega zaslona
                     v.setPadding(
                             systemBars.left,
-                            systemBars.top,
+                            0,
                             systemBars.right,
                             systemBars.bottom
                     );
@@ -83,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
 
         drawerToggle.syncState();
 
-        // Začasna priprava treh zavihkov
+        // Nastavitev treh zavihkov in fragmentov
         setupViewPager();
 
         // Poslušanje klikov v navigacijskem predalu
@@ -99,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    // Ustvarjanje zavihkov
+    // Ustvarjanje in povezovanje zavihkov
     private void setupViewPager() {
 
         // Ustvarimo adapter za tri fragmente
@@ -192,6 +205,7 @@ public class MainActivity extends AppCompatActivity {
                 ).show();
             }
 
+            // Zapremo navigacijski predal
             drawerLayout.closeDrawers();
 
             return true;
