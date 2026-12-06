@@ -78,17 +78,21 @@ Za navigacijo po aplikaciji so uporabljeni stranski navigacijski meni (Navigatio
 
 ## Izgled aplikacije
 
-Spodaj so prikazani posnetki zaslona aplikacije in njenih posameznih funkcionalnosti.
+Spodaj so prikazani posnetki zaslona aplikacije Navigation Showcase App in njenih glavnih funkcionalnosti.
 
-| **Glavni zaslon** | **Navigacijski meni** |
+| **Glavni zaslon – programski jeziki** | **Glavni zaslon – operacijski sistemi** |
 |:---:|:---:|
-| ![Glavni zaslon](screenshots/glavni-zaslon.png) | ![Navigacijski meni](screenshots/navigacijski-meni.png) |
-| **Prikaz kategorij** | **Podrobnosti elementa** |
-| ![Kategorije](screenshots/kategorije.png) | ![Podrobnosti](screenshots/podrobnosti.png) |
-| **Dodajanje in urejanje** | **Priljubljeni elementi** |
-| ![Dodajanje elementa](screenshots/dodajanje.png) | ![Priljubljeni](screenshots/priljubljeni.png) |
-| **Iskanje** | **Nastavitve** |
-| ![Iskanje](screenshots/iskanje.png) | ![Nastavitve](screenshots/nastavitve.png) |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203703_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/e0f11302-3cc5-4389-93f2-ef8b18968807" /> | <img width="1080" height="2340" alt="Screenshot_20261206_203709_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/fac79c17-c6b4-4278-87b3-f7dfab51cfa3" />|
+| **Stranski navigacijski meni** | **Priljubljene tehnologije** |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203719_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/569e1d18-d2f6-4ab8-80ef-6f91b23df94b" />|<img width="1080" height="2340" alt="Screenshot_20261206_203730_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/8ddb633e-4af7-46e6-a968-b7a6e602b47f" />|
+| **Nastavitve aplikacije** | **Deljenje aplikacije** |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203739_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/d12e5bde-6038-4c93-9939-b4b2f3fb3acb" />| <img width="1080" height="2340" alt="Screenshot_20261206_203747_com huawei android internal app" src="https://github.com/user-attachments/assets/fddad344-8bf5-4bc5-b3f9-4a22f745b504" />|
+| **Informacije o aplikaciji** | **Dodajanje tehnologije** |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203754_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/4a0c153e-f719-4a6a-9a84-f51836fbfa68" />|<img width="1080" height="2340" alt="Screenshot_20261206_203818_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/a20c79b8-71b2-4f1c-a1fa-5c2f6553ef52" />|
+| **Meni z dodatnimi možnostmi** | **Meni med iskanjem** |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203830_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/52b8f924-16e6-42a6-b27e-786cf3ec65f0" />| <img width="1080" height="2340" alt="Screenshot_20261206_203810_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/a4d82e95-e4d9-47ff-84cc-38df846bfa87" />|
+| **Prikaz komponent – seznam** |
+| <img width="1080" height="2340" alt="Screenshot_20261206_203653_si mojglas navigationshowcaseapp" src="https://github.com/user-attachments/assets/de125b1b-c525-4872-b06f-2e918c7b59d6" />|
 
 ## Cilj naloge
 
