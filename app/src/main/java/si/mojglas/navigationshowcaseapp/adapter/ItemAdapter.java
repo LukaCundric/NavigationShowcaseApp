@@ -104,7 +104,8 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
             MenuInflater inflater = new MenuInflater(context);
             inflater.inflate(R.menu.context_menu, menu);
 
-            FavoriteManager favoriteManager = new FavoriteManager(context);
+            FavoriteManager favoriteManager =
+                    new FavoriteManager(context);
 
             MenuItem favoriteMenuItem =
                     menu.findItem(R.id.context_favorite);
@@ -115,7 +116,7 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
                 favoriteMenuItem.setTitle("Dodaj med priljubljene");
             }
 
-            // UREJANJE - omogočeno tudi za začetne elemente
+            // UREJANJE
             menu.findItem(R.id.context_edit).setOnMenuItemClickListener(menuItem -> {
 
                 Intent intent = new Intent(context, AddEditActivity.class);
@@ -134,7 +135,7 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
                 return true;
             });
 
-            // BRISANJE - začetnih elementov še vedno ne brišemo
+            // BRISANJE
             menu.findItem(R.id.context_delete).setOnMenuItemClickListener(menuItem -> {
 
                 if (!jeUporabniskiElement(item)) {
@@ -150,19 +151,24 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
 
                             TechItemStorage.deleteItem(
                                     context,
-                                    item.getTitle()
+                                    item.getOriginalTitle()
                             );
 
                             int currentPosition =
                                     holder.getBindingAdapterPosition();
 
                             if (currentPosition != RecyclerView.NO_POSITION) {
+
                                 itemList.remove(currentPosition);
                                 originalList.remove(item);
+
                                 notifyItemRemoved(currentPosition);
                             }
 
-                            favoriteManager.removeFavorite(item.getTitle());
+                            // Odstranimo tudi iz priljubljenih
+                            favoriteManager.removeFavorite(
+                                    item.getOriginalTitle()
+                            );
 
                             prikaziSporocilo("Tehnologija je izbrisana.");
                         })
@@ -175,10 +181,17 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
             menu.findItem(R.id.context_favorite).setOnMenuItemClickListener(menuItem -> {
 
                 if (favoriteManager.isFavorite(item.getTitle())) {
-                    favoriteManager.removeFavorite(item.getTitle());
+
+                    favoriteManager.removeFavorite(
+                            item.getOriginalTitle()
+                    );
+
                     prikaziSporocilo("Odstranjeno iz priljubljenih.");
+
                 } else {
+
                     favoriteManager.addFavorite(item);
+
                     prikaziSporocilo("Dodano med priljubljene.");
                 }
 
@@ -230,7 +243,6 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
     }
 
     // Preverimo, ali je element uporabniško dodan
-
     private boolean jeUporabniskiElement(TechItem item) {
 
         String[] defaultTitles = {
@@ -262,7 +274,6 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
 
         return true;
     }
-
 
     private void prikaziSporocilo(String message) {
         Toast.makeText(

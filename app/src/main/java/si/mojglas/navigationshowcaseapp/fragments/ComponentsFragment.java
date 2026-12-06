@@ -146,7 +146,9 @@ public class ComponentsFragment extends Fragment {
                 }
             }
 
-            items.add(displayedItem);
+            if ("Komponente".equals(displayedItem.getCategory())) {
+                items.add(displayedItem);
+            }
         }
 
         // Dodamo še elemente, ki jih je ustvaril uporabnik

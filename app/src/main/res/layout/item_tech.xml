@@ -2,6 +2,7 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
@@ -43,7 +44,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="?android:attr/textColorPrimary"
-                android:text="Ime tehnologije" />
+                tools:text="Ime tehnologije" />
 
             <TextView
                 android:id="@+id/txtTechDescription"
@@ -52,8 +53,8 @@
                 android:layout_marginTop="4dp"
                 android:textSize="13sp"
                 android:textColor="?android:attr/textColorSecondary"
-                android:text="Opis tehnologije"
-                android:maxLines="2" />
+                android:maxLines="2"
+                tools:text="Opis tehnologije" />
 
         </LinearLayout>
 

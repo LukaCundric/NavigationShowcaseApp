@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Osnovni podatki -->
     <string name="app_name">NavigationShowcaseApp</string>
     <string name="app_description">Katalog računalniških tehnologij</string>
     <string name="app_logo">Logotip aplikacije UserNavigation</string>
+    <string name="app_version">1.0</string>
+    <string name="app_author">Avtor: Luka</string>
 
     <!-- Glavni zaslon -->
     <string name="home_title">Dobrodošel v UserNavigation!</string>
@@ -14,6 +17,10 @@
     <string name="category_components">Komponente</string>
     <string name="category_languages">Programski jeziki</string>
     <string name="category_systems">Operacijski sistemi</string>
+
+    <string name="components_description">Pregled računalniških komponent in njihove uporabe.</string>
+    <string name="languages_description">Spoznaj različne programske jezike in njihovo uporabo.</string>
+    <string name="systems_description">Preglej različne operacijske sisteme.</string>
 
     <!-- Navigacijski predal -->
     <string name="menu_home">Domov</string>
@@ -33,31 +40,72 @@
     <string name="delete">Izbriši</string>
     <string name="share">Deli</string>
     <string name="copy">Kopiraj</string>
+    <string name="favorite">Dodaj med priljubljene</string>
+    <string name="remove_favorite">Odstrani iz priljubljenih</string>
+
+    <!-- Kontekstni meni -->
+    <string name="context_edit">Uredi</string>
+    <string name="context_delete">Izbriši</string>
+    <string name="context_share">Deli</string>
+    <string name="context_copy">Kopiraj</string>
+    <string name="context_favorite">Priljubljeno</string>
+
+    <!-- Meni z možnostmi -->
+    <string name="action_search">Iskanje</string>
+    <string name="action_add">Dodajanje</string>
+    <string name="action_sort">Razvrščanje</string>
+    <string name="sort_az">Po naslovu A–Ž</string>
+    <string name="sort_za">Po naslovu Ž–A</string>
+    <string name="sort_category">Po podnaslovu</string>
+    <string name="display_list">Seznam</string>
+    <string name="display_grid">Mreža</string>
 
     <!-- Iskanje -->
     <string name="search_hint">Išči tehnologije ...</string>
+    <string name="search_no_results">Ni rezultatov iskanja.</string>
 
-    <!-- Sporočila -->
+    <!-- Obrazec za dodajanje in urejanje -->
+    <string name="form_title">Naslov</string>
+    <string name="form_subtitle">Podnaslov</string>
+    <string name="form_description">Opis</string>
+    <string name="form_category">Kategorija</string>
+    <string name="form_extra_info">Dodatne informacije</string>
+    <string name="form_add_title">Dodajanje elementa</string>
+    <string name="form_edit_title">Urejanje elementa</string>
+
+    <!-- Sporočila in opozorila -->
     <string name="error_title">Vnesi naslov elementa.</string>
+    <string name="error_subtitle">Vnesi podnaslov elementa.</string>
+    <string name="error_description">Vnesi opis elementa.</string>
+    <string name="error_extra_info">Vnesi dodatne informacije.</string>
     <string name="saved_successfully">Element je bil uspešno shranjen.</string>
     <string name="deleted_successfully">Element je bil uspešno izbrisan.</string>
     <string name="delete_confirmation">Ali res želiš izbrisati ta element?</string>
+    <string name="delete_title">Izbriši element</string>
+    <string name="delete_cancelled">Brisanje je bilo preklicano.</string>
+    <string name="operation_failed">Operacije ni bilo mogoče izvesti.</string>
+    <string name="initial_item_delete_error">Začetnih elementov ni mogoče izbrisati.</string>
+    <string name="copied_successfully">Element je bil kopiran.</string>
+    <string name="share_error">Deljenje trenutno ni mogoče.</string>
 
     <!-- Nastavitve -->
     <string name="settings_title">Nastavitve</string>
     <string name="theme">Tema aplikacije</string>
     <string name="font_size">Velikost pisave</string>
     <string name="display_mode">Privzeti način prikaza</string>
+    <string name="theme_light">Svetla tema</string>
+    <string name="theme_dark">Temna tema</string>
+    <string name="font_small">Majhna</string>
+    <string name="font_medium">Srednja</string>
+    <string name="font_large">Velika</string>
 
     <!-- O aplikaciji -->
+    <string name="about_title">O aplikaciji</string>
     <string name="about_description">UserNavigation je aplikacija za pregledovanje računalniških tehnologij. Omogoča pregledovanje kategorij, podrobnosti, dodajanje, urejanje, brisanje in shranjevanje priljubljenih elementov.</string>
+
+    <!-- Dostopnost in opisi -->
     <string name="drawer_open">Odpri navigacijski meni</string>
     <string name="drawer_close">Zapri navigacijski meni</string>
-
-    <string name="components_description">Pregled računalniških komponent in njihove uporabe.</string>
-    <string name="languages_description">Spoznaj različne programske jezike in njihovo uporabo.</string>
-    <string name="systems_description">Preglej različne operacijske sisteme.</string>
-
     <string name="technology_icon">Ikona tehnologije</string>
     <string name="open_details">Odpri podrobnosti</string>
 

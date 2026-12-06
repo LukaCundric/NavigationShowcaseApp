@@ -60,8 +60,7 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewCarousel"
                 android:layout_width="match_parent"
-                android:layout_height="175dp"
-                android:orientation="horizontal"
+                android:layout_height="220dp"
                 android:clipToPadding="false"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"

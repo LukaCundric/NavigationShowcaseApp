@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import si.mojglas.navigationshowcaseapp.model.TechItem;
 import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
+import si.mojglas.navigationshowcaseapp.utils.FavoriteManager;
 
 public class AddEditActivity extends AppCompatActivity {
 
@@ -167,6 +168,15 @@ public class AddEditActivity extends AppCompatActivity {
             );
 
             if (updated) {
+
+                // Posodobimo tudi priljubljeni element
+                FavoriteManager favoriteManager =
+                        new FavoriteManager(this);
+
+                favoriteManager.updateFavorite(
+                        originalTitle,
+                        item
+                );
 
                 Toast.makeText(
                         this,

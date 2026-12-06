@@ -3,22 +3,22 @@
 
     <item
         android:id="@+id/context_edit"
-        android:title="Uredi" />
+        android:title="@string/context_edit" />
 
     <item
         android:id="@+id/context_delete"
-        android:title="Izbriši" />
+        android:title="@string/context_delete" />
 
     <item
         android:id="@+id/context_favorite"
-        android:title="Dodaj/Odstrani iz priljubljenih" />
+        android:title="@string/context_favorite" />
 
     <item
         android:id="@+id/context_share"
-        android:title="Deli" />
+        android:title="@string/context_share" />
 
     <item
         android:id="@+id/context_copy"
-        android:title="Kopiraj" />
+        android:title="@string/context_copy" />
 
 </menu>

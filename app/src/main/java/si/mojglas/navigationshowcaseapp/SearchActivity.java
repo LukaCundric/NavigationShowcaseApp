@@ -15,6 +15,7 @@ import java.util.List;
 
 import si.mojglas.navigationshowcaseapp.adapter.ItemAdapter;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
+import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
 
 public class SearchActivity extends AppCompatActivity {
 
@@ -74,6 +75,12 @@ public class SearchActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {
             }
         });
+        String initialQuery = getIntent().getStringExtra("query");
+
+        if (initialQuery != null && !initialQuery.isEmpty()) {
+            editSearch.setText(initialQuery);
+            editSearch.setSelection(editSearch.length());
+        }
     }
 
     // Seznam vseh tehnologij
@@ -173,7 +180,29 @@ public class SearchActivity extends AppCompatActivity {
                 "Priljubljena distribucija operacijskega sistema Linux.",
                 android.R.drawable.ic_menu_compass
         ));
+        // Dodamo uporabniško dodane in spremenjene elemente
+        List<TechItem> savedItems = TechItemStorage.getItems(this);
 
+        for (TechItem savedItem : savedItems) {
+
+            boolean replaced = false;
+            String originalTitle = savedItem.getOriginalTitle();
+
+            // Preverimo, ali gre za spremenjen začetni element
+            for (int i = 0; i < items.size(); i++) {
+
+                if (items.get(i).getTitle().equals(originalTitle)) {
+                    items.set(i, savedItem);
+                    replaced = true;
+                    break;
+                }
+            }
+
+            // Če ni začetni element, ga dodamo kot novega
+            if (!replaced) {
+                items.add(savedItem);
+            }
+        }
         return items;
     }
 

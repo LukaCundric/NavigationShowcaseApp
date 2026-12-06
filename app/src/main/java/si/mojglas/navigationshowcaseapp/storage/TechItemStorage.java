@@ -116,7 +116,7 @@ public class TechItemStorage {
 
         for (int i = 0; i < items.size(); i++) {
 
-            if (items.get(i).getOriginalTitle().equals(originalTitle)) {
+            if (originalTitle.equals(items.get(i).getOriginalTitle())) {
 
                 items.set(i, updatedItem);
                 saveItems(context, items);
@@ -132,7 +132,7 @@ public class TechItemStorage {
         return true;
     }
 
-    public static boolean deleteItem(Context context, String title) {
+    public static boolean deleteItem(Context context, String originalTitle) {
 
         List<TechItem> items = getItems(context);
 
@@ -140,8 +140,12 @@ public class TechItemStorage {
 
         for (int i = 0; i < items.size(); i++) {
 
-            if (items.get(i).getTitle().equals(title)
-                    || items.get(i).getOriginalTitle().equals(title)) {
+            TechItem item = items.get(i);
+
+            String savedOriginalTitle = item.getOriginalTitle();
+
+            if (savedOriginalTitle != null
+                    && savedOriginalTitle.equals(originalTitle)) {
 
                 items.remove(i);
                 removed = true;
