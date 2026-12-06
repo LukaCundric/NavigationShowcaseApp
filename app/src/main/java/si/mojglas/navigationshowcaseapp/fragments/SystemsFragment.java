@@ -1,5 +1,6 @@
 package si.mojglas.navigationshowcaseapp.fragments;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,8 +19,15 @@ import java.util.List;
 import si.mojglas.navigationshowcaseapp.R;
 import si.mojglas.navigationshowcaseapp.adapter.ItemAdapter;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
+import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
 
 public class SystemsFragment extends Fragment {
+
+    private RecyclerView recyclerView;
+    private ItemAdapter adapter;
+
+    private List<TechItem> defaultItems;
+    private List<TechItem> items;
 
     public SystemsFragment() {
         // Prazen konstruktor
@@ -37,50 +46,143 @@ public class SystemsFragment extends Fragment {
                 false
         );
 
-        RecyclerView recyclerView =
-                view.findViewById(R.id.recyclerViewSystems);
+        recyclerView = view.findViewById(R.id.recyclerViewSystems);
 
-        recyclerView.setLayoutManager(
-                new LinearLayoutManager(requireContext())
-        );
+        // Začetni operacijski sistemi
+        defaultItems = new ArrayList<>();
 
-        List<TechItem> items = new ArrayList<>();
-
-        // Operacijski sistemi
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Windows 11",
+                "Microsoftov operacijski sistem",
                 "Operacijski sistem podjetja Microsoft za osebne računalnike.",
+                "Operacijski sistemi",
+                "Windows 11 je namenjen osebnim in poslovnim računalnikom.",
                 android.R.drawable.ic_menu_view
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Linux",
+                "Odprtokodni operacijski sistem",
                 "Družina odprtokodnih operacijskih sistemov.",
+                "Operacijski sistemi",
+                "Linux se uporablja na strežnikih, računalnikih in drugih napravah.",
                 android.R.drawable.ic_menu_manage
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Android",
+                "Mobilni operacijski sistem",
                 "Operacijski sistem za mobilne naprave, ki temelji na Linuxovem jedru.",
+                "Operacijski sistemi",
+                "Android se uporablja na telefonih, tablicah in drugih napravah.",
                 android.R.drawable.ic_menu_info_details
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "macOS",
+                "Applov operacijski sistem",
                 "Operacijski sistem podjetja Apple za računalnike Mac.",
+                "Operacijski sistemi",
+                "macOS je namenjen računalnikom Apple Mac.",
                 android.R.drawable.ic_menu_preferences
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Ubuntu",
+                "Distribucija Linuxa",
                 "Priljubljena distribucija operacijskega sistema Linux.",
+                "Operacijski sistemi",
+                "Ubuntu je priljubljen tako pri domačih uporabnikih kot razvijalcih.",
                 android.R.drawable.ic_menu_compass
         ));
 
-        ItemAdapter adapter = new ItemAdapter(requireContext(), items);
+        // Ustvarimo seznam in adapter
+        items = new ArrayList<>();
+
+        adapter = new ItemAdapter(
+                requireContext(),
+                items
+        );
 
         recyclerView.setAdapter(adapter);
 
+        // Naložimo začetne in shranjene elemente
+        osveziSeznam();
+
+        // Nastavimo prikaz
+        nastaviPrikaz();
+
         return view;
+    }
+
+    // Ponovno naložimo vse elemente
+    private void osveziSeznam() {
+
+        if (items == null || adapter == null) {
+            return;
+        }
+
+        items.clear();
+
+        // Dodamo začetne operacijske sisteme
+        items.addAll(defaultItems);
+
+        // Preberemo shranjene elemente
+        List<TechItem> savedItems =
+                TechItemStorage.getItems(requireContext());
+
+        // Dodamo samo operacijske sisteme
+        for (TechItem item : savedItems) {
+
+            if ("Operacijski sistemi".equals(item.getCategory())) {
+                items.add(item);
+            }
+        }
+
+        // Posodobimo notranji seznam adapterja
+        adapter.updateList(items);
+    }
+
+    // Nastavitev seznama ali mreže
+    private void nastaviPrikaz() {
+
+        if (recyclerView == null) {
+            return;
+        }
+
+        SharedPreferences preferences = requireContext()
+                .getSharedPreferences(
+                        "UserNavigationSettings",
+                        android.content.Context.MODE_PRIVATE
+                );
+
+        String displayMode = preferences.getString(
+                "display_mode",
+                "list"
+        );
+
+        if (displayMode.equals("grid")) {
+
+            recyclerView.setLayoutManager(
+                    new GridLayoutManager(requireContext(), 2)
+            );
+
+        } else {
+
+            recyclerView.setLayoutManager(
+                    new LinearLayoutManager(requireContext())
+            );
+        }
+    }
+
+    // Ob vrnitvi ponovno naložimo shranjene elemente
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (isAdded() && adapter != null) {
+            osveziSeznam();
+            nastaviPrikaz();
+        }
     }
 }

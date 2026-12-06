@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Iskanje -->
+    <item
+        android:id="@+id/action_search"
+        android:title="Iskanje"
+        android:icon="@android:drawable/ic_menu_search"
+        app:showAsAction="ifRoom|collapseActionView"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <!-- Dodajanje -->
+    <item
+        android:id="@+id/action_add"
+        android:title="Dodaj"
+        android:icon="@android:drawable/ic_input_add"
+        app:showAsAction="ifRoom" />
+
+    <!-- Razvrščanje -->
+    <item
+        android:id="@+id/action_sort"
+        android:title="Razvrščanje">
+
+        <menu>
+            <item
+                android:id="@+id/sort_az"
+                android:title="Po naslovu A–Ž" />
+
+            <item
+                android:id="@+id/sort_za"
+                android:title="Po naslovu Ž–A" />
+
+            <item
+                android:id="@+id/sort_category"
+                android:title="Po kategoriji" />
+        </menu>
+
+    </item>
+
+    <!-- Prikaz -->
+    <item
+        android:id="@+id/action_display"
+        android:title="Prikaz">
+
+        <menu>
+            <item
+                android:id="@+id/display_list"
+                android:title="Seznam" />
+
+            <item
+                android:id="@+id/display_grid"
+                android:title="Mreža" />
+        </menu>
+
+    </item>
+
+    <!-- Nastavitve -->
+    <item
+        android:id="@+id/action_settings"
+        android:title="Nastavitve" />
+
+    <!-- O aplikaciji -->
+    <item
+        android:id="@+id/action_about"
+        android:title="O aplikaciji" />
+
+</menu>

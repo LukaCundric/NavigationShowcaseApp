@@ -2,12 +2,17 @@
 package si.mojglas.navigationshowcaseapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -41,6 +46,18 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Preberemo shranjeno nastavitev teme
+        SharedPreferences preferences =
+                getSharedPreferences("UserNavigationSettings", MODE_PRIVATE);
+
+        int savedTheme = preferences.getInt(
+                "theme",
+                androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+        );
+
+        // Uporabimo shranjeno temo pred prikazom zaslona
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(savedTheme);
+
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_main);
@@ -62,7 +79,6 @@ public class MainActivity extends AppCompatActivity {
                             WindowInsetsCompat.Type.systemBars()
                     );
 
-                    // Zgornji odmik za Toolbar in AppBarLayout
                     appBarLayout.setPadding(
                             0,
                             systemBars.top,
@@ -70,7 +86,6 @@ public class MainActivity extends AppCompatActivity {
                             0
                     );
 
-                    // Levi, desni in spodnji odmik glavnega zaslona
                     v.setPadding(
                             systemBars.left,
                             0,
@@ -97,20 +112,14 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout.addDrawerListener(drawerToggle);
         drawerToggle.syncState();
 
-        // Nastavitev treh zavihkov in fragmentov
+        // Nastavitev zavihkov in fragmentov
         setupViewPager();
 
-        // Poslušanje klikov v navigacijskem predalu
+        // Nastavitev navigacijskega predala
         setupNavigation();
 
         // Gumb za dodajanje
-        fabAdd.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        "Dodajanje elementov bomo uredili v naslednjem koraku.",
-                        Toast.LENGTH_SHORT
-                ).show()
-        );
+        fabAdd.setOnClickListener(v -> odpriDodajanje());
     }
 
     // Ustvarjanje in povezovanje zavihkov
@@ -141,6 +150,167 @@ public class MainActivity extends AppCompatActivity {
                 }).attach();
     }
 
+    // Ustvarjanje menija v zgornji orodni vrstici
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.options_menu, menu);
+
+        // Nastavitev iskalnika
+        MenuItem searchItem = menu.findItem(R.id.action_search);
+
+        SearchView searchView =
+                (SearchView) searchItem.getActionView();
+
+        if (searchView != null) {
+
+            searchView.setQueryHint("Poišči tehnologijo...");
+
+            searchView.setOnQueryTextListener(
+                    new SearchView.OnQueryTextListener() {
+
+                        @Override
+                        public boolean onQueryTextSubmit(String query) {
+
+                            Intent intent = new Intent(
+                                    MainActivity.this,
+                                    SearchActivity.class
+                            );
+
+                            intent.putExtra("query", query);
+
+                            startActivity(intent);
+
+                            searchView.clearFocus();
+
+                            return true;
+                        }
+
+                        @Override
+                        public boolean onQueryTextChange(String newText) {
+                            return false;
+                        }
+                    }
+            );
+        }
+
+        return true;
+    }
+
+    // Obravnava klikov v zgornjem meniju
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.action_add) {
+
+            odpriDodajanje();
+            return true;
+
+        } else if (id == R.id.sort_az) {
+
+            shraniRazvrscanje("az", "Razvrščanje po naslovu A–Ž");
+            return true;
+
+        } else if (id == R.id.sort_za) {
+
+            shraniRazvrscanje("za", "Razvrščanje po naslovu Ž–A");
+            return true;
+
+        } else if (id == R.id.sort_category) {
+
+            shraniRazvrscanje("category", "Razvrščanje po kategoriji");
+            return true;
+
+        } else if (id == R.id.display_list) {
+
+            spremeniPrikaz("list", "Prikaz seznama");
+            return true;
+
+        } else if (id == R.id.display_grid) {
+
+            spremeniPrikaz("grid", "Prikaz mreže");
+            return true;
+
+        } else if (id == R.id.action_settings) {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SettingsActivity.class
+            );
+
+            startActivity(intent);
+            return true;
+
+        } else if (id == R.id.action_about) {
+
+            prikaziOProgramu();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    // Shranjevanje načina razvrščanja
+    private void shraniRazvrscanje(String sortMode, String message) {
+
+        SharedPreferences preferences =
+                getSharedPreferences("UserNavigationSettings", MODE_PRIVATE);
+
+        preferences.edit()
+                .putString("sort_order", sortMode)
+                .apply();
+
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+        // Osvežimo zaslon
+        recreate();
+    }
+
+    // Spreminjanje prikaza seznama ali mreže
+    private void spremeniPrikaz(String displayMode, String message) {
+
+        SharedPreferences preferences =
+                getSharedPreferences("UserNavigationSettings", MODE_PRIVATE);
+
+        preferences.edit()
+                .putString("display_mode", displayMode)
+                .apply();
+
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+        // Ponovno ustvarimo aktivnost, da se uporabi nova nastavitev
+        recreate();
+    }
+
+    // Začasna povezava gumba za dodajanje
+    private void odpriDodajanje() {
+
+        Intent intent = new Intent(
+                MainActivity.this,
+                AddEditActivity.class
+        );
+
+        startActivity(intent);
+    }
+
+    // Okno O aplikaciji
+    private void prikaziOProgramu() {
+
+        new AlertDialog.Builder(this)
+                .setTitle("O aplikaciji UserNavigation")
+                .setMessage(
+                        "UserNavigation\n\n" +
+                                "Različica: 1.0\n\n" +
+                                "Avtor: Luka Cundrič\n\n" +
+                                "Aplikacija omogoča spoznavanje računalniških " +
+                                "komponent, programskih jezikov in operacijskih sistemov."
+                )
+                .setPositiveButton("V redu", null)
+                .show();
+    }
+
     // Obravnava izbire v navigacijskem predalu
     private void setupNavigation() {
 
@@ -148,7 +318,6 @@ public class MainActivity extends AppCompatActivity {
 
             int id = item.getItemId();
 
-            // Iskanje tehnologij
             if (id == R.id.nav_search) {
 
                 Intent intent = new Intent(
@@ -203,20 +372,16 @@ public class MainActivity extends AppCompatActivity {
                 // Ustvarimo Intent za deljenje
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
 
-                // Določimo vrsto vsebine
                 shareIntent.setType("text/plain");
 
-                // Besedilo, ki ga bomo delili
                 String shareText =
                         "Preizkusi aplikacijo UserNavigation!\n\n" +
                                 "UserNavigation je aplikacija za spoznavanje " +
                                 "računalniških tehnologij. Vsebuje katalog " +
                                 "komponent, programskih jezikov in operacijskih sistemov.";
 
-                // Dodamo besedilo v Intent
                 shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
 
-                // Odpremo Androidov meni za deljenje
                 Intent chooser = Intent.createChooser(
                         shareIntent,
                         "Deli aplikacijo UserNavigation"
@@ -226,11 +391,7 @@ public class MainActivity extends AppCompatActivity {
 
             } else if (id == R.id.nav_about) {
 
-                Toast.makeText(
-                        this,
-                        "UserNavigation - Katalog računalniških tehnologij",
-                        Toast.LENGTH_LONG
-                ).show();
+                prikaziOProgramu();
             }
 
             // Zapremo navigacijski predal

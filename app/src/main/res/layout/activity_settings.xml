@@ -17,13 +17,14 @@
             android:textStyle="bold"
             android:layout_marginBottom="24dp" />
 
+        <!-- Tema aplikacije -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Videz aplikacije"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="8dp" />
 
         <RadioGroup
             android:id="@+id/radioGroupTheme"
@@ -35,17 +36,13 @@
                 android:id="@+id/radioLight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Svetla tema"
-                android:textSize="16sp"
-                android:padding="8dp" />
+                android:text="Svetla tema" />
 
             <RadioButton
                 android:id="@+id/radioDark"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Temna tema"
-                android:textSize="16sp"
-                android:padding="8dp" />
+                android:text="Temna tema" />
 
         </RadioGroup>
 
@@ -53,23 +50,79 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#CCCCCC"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
 
+        <!-- Velikost pisave -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="O aplikaciji"
+            android:text="Velikost pisave"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="8dp" />
 
-        <TextView
-            android:id="@+id/txtSettingsInfo"
+        <RadioGroup
+            android:id="@+id/radioGroupFont"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:lineSpacingExtra="6dp" />
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioFontSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Majhna" />
+
+            <RadioButton
+                android:id="@+id/radioFontMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Srednja" />
+
+            <RadioButton
+                android:id="@+id/radioFontLarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Velika" />
+
+        </RadioGroup>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#CCCCCC"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Privzeti način prikaza -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Privzeti način prikaza"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Seznam" />
+
+            <RadioButton
+                android:id="@+id/radioGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mreža" />
+
+        </RadioGroup>
 
     </LinearLayout>
 

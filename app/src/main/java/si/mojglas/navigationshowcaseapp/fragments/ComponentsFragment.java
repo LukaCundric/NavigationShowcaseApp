@@ -1,5 +1,6 @@
 package si.mojglas.navigationshowcaseapp.fragments;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,8 +19,18 @@ import java.util.List;
 import si.mojglas.navigationshowcaseapp.R;
 import si.mojglas.navigationshowcaseapp.adapter.ItemAdapter;
 import si.mojglas.navigationshowcaseapp.model.TechItem;
+import si.mojglas.navigationshowcaseapp.storage.TechItemStorage;
 
 public class ComponentsFragment extends Fragment {
+
+    private RecyclerView recyclerView;
+    private ItemAdapter adapter;
+
+    // Začetne tehnologije
+    private List<TechItem> defaultItems;
+
+    // Vsi elementi, ki jih prikazujemo
+    private List<TechItem> items;
 
     public ComponentsFragment() {
         // Prazen konstruktor
@@ -37,50 +49,145 @@ public class ComponentsFragment extends Fragment {
                 false
         );
 
-        RecyclerView recyclerView =
-                view.findViewById(R.id.recyclerViewComponents);
+        recyclerView = view.findViewById(R.id.recyclerViewComponents);
 
-        recyclerView.setLayoutManager(
-                new LinearLayoutManager(requireContext())
-        );
+        // Ustvarimo seznam začetnih komponent
+        defaultItems = new ArrayList<>();
 
-        List<TechItem> items = new ArrayList<>();
-
-        // Računalniške komponente
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Procesor (CPU)",
+                "Osrednja procesna enota",
                 "Osrednja procesna enota, ki izvaja ukaze in obdeluje podatke.",
+                "Komponente",
+                "Procesor je pogosto imenovan tudi možgani računalnika.",
                 android.R.drawable.ic_menu_manage
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Grafična kartica (GPU)",
+                "Obdelava grafike",
                 "Komponenta za obdelavo grafike, slik in videoposnetkov.",
+                "Komponente",
+                "Grafična kartica je pomembna pri igranju iger in obdelavi videa.",
                 android.R.drawable.ic_menu_view
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Delovni pomnilnik (RAM)",
+                "Začasni pomnilnik",
                 "Začasno shranjuje podatke in programe, ki jih računalnik uporablja.",
+                "Komponente",
+                "Več RAM-a omogoča hkratno uporabo več programov.",
                 android.R.drawable.ic_menu_info_details
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "Trdi disk (HDD)",
+                "Magnetno shranjevanje",
                 "Magnetni medij za trajno shranjevanje podatkov.",
+                "Komponente",
+                "HDD vsebuje mehanske in gibljive dele.",
                 android.R.drawable.ic_menu_save
         ));
 
-        items.add(new TechItem(
+        defaultItems.add(new TechItem(
                 "SSD disk",
+                "Hitro shranjevanje",
                 "Hitri pomnilniški pogon za shranjevanje podatkov brez gibljivih delov.",
+                "Komponente",
+                "SSD je praviloma hitrejši od klasičnega HDD-ja.",
                 android.R.drawable.ic_menu_upload
         ));
 
-        ItemAdapter adapter = new ItemAdapter(requireContext(), items);
+        // Ustvarimo adapter
+        items = new ArrayList<>();
+
+        adapter = new ItemAdapter(
+                requireContext(),
+                items
+        );
 
         recyclerView.setAdapter(adapter);
 
+        // Prikažemo začetne in shranjene elemente
+        osveziSeznam();
+
+        // Nastavimo prikaz
+        nastaviPrikaz();
+
         return view;
+    }
+
+    // Ponovno naložimo vse elemente
+    private void osveziSeznam() {
+
+        if (items == null || adapter == null) {
+            return;
+        }
+
+        // Počistimo trenutni seznam
+        items.clear();
+
+        // Dodamo začetne komponente
+        items.addAll(defaultItems);
+
+        // Preberemo shranjene elemente
+        List<TechItem> savedItems =
+                TechItemStorage.getItems(requireContext());
+
+        // Dodamo samo elemente kategorije Komponente
+        for (TechItem item : savedItems) {
+
+            if ("Komponente".equals(item.getCategory())) {
+                items.add(item);
+            }
+        }
+
+        // ZELO POMEMBNO:
+        // Posodobimo tudi notranji seznam adapterja
+        adapter.updateList(items);
+    }
+
+    // Nastavitev seznama ali mreže
+    private void nastaviPrikaz() {
+
+        if (recyclerView == null) {
+            return;
+        }
+
+        SharedPreferences preferences = requireContext()
+                .getSharedPreferences(
+                        "UserNavigationSettings",
+                        android.content.Context.MODE_PRIVATE
+                );
+
+        String displayMode = preferences.getString(
+                "display_mode",
+                "list"
+        );
+
+        if (displayMode.equals("grid")) {
+
+            recyclerView.setLayoutManager(
+                    new GridLayoutManager(requireContext(), 2)
+            );
+
+        } else {
+
+            recyclerView.setLayoutManager(
+                    new LinearLayoutManager(requireContext())
+            );
+        }
+    }
+
+    // Ob vrnitvi ponovno naložimo seznam
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (isAdded() && adapter != null) {
+            osveziSeznam();
+            nastaviPrikaz();
+        }
     }
 }

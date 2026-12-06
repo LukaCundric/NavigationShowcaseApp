@@ -2,6 +2,7 @@ package si.mojglas.navigationshowcaseapp.adapter;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,10 +53,40 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
 
         TechItem item = itemList.get(position);
 
+        // Prikaz podatkov tehnologije
         holder.txtTitle.setText(item.getTitle());
         holder.txtDescription.setText(item.getDescription());
         holder.imgIcon.setImageResource(item.getIcon());
 
+        // Preberemo shranjeno velikost pisave
+        SharedPreferences preferences = context.getSharedPreferences(
+                "UserNavigationSettings",
+                Context.MODE_PRIVATE
+        );
+
+        String fontSize = preferences.getString(
+                "font_size",
+                "medium"
+        );
+
+        // Nastavimo velikost naslova in opisa
+        if (fontSize.equals("small")) {
+
+            holder.txtTitle.setTextSize(16);
+            holder.txtDescription.setTextSize(12);
+
+        } else if (fontSize.equals("large")) {
+
+            holder.txtTitle.setTextSize(22);
+            holder.txtDescription.setTextSize(17);
+
+        } else {
+
+            holder.txtTitle.setTextSize(18);
+            holder.txtDescription.setTextSize(14);
+        }
+
+        // Klik na element odpre podrobnosti
         holder.itemView.setOnClickListener(v -> {
 
             Intent intent = new Intent(context, DetailActivity.class);
@@ -90,6 +121,11 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.ItemViewHolder
 
         itemList.addAll(originalList);
 
+        notifyDataSetChanged();
+    }
+
+    // Osvežitev prikaza elementov
+    public void refreshList() {
         notifyDataSetChanged();
     }
 
