@@ -53,4 +53,8 @@
     <string name="about_description">UserNavigation je aplikacija za pregledovanje računalniških tehnologij. Omogoča pregledovanje kategorij, podrobnosti, dodajanje, urejanje, brisanje in shranjevanje priljubljenih elementov.</string>
     <string name="drawer_open">Odpri navigacijski meni</string>
     <string name="drawer_close">Zapri navigacijski meni</string>
+
+    <string name="components_description">Pregled računalniških komponent in njihove uporabe.</string>
+    <string name="languages_description">Spoznaj različne programske jezike in njihovo uporabo.</string>
+    <string name="systems_description">Preglej različne operacijske sisteme.</string>
 </resources>
