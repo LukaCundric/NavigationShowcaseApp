@@ -57,4 +57,8 @@
     <string name="components_description">Pregled računalniških komponent in njihove uporabe.</string>
     <string name="languages_description">Spoznaj različne programske jezike in njihovo uporabo.</string>
     <string name="systems_description">Preglej različne operacijske sisteme.</string>
+
+    <string name="technology_icon">Ikona tehnologije</string>
+    <string name="open_details">Odpri podrobnosti</string>
+
 </resources>
