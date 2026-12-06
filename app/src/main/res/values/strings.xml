@@ -1,3 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Ime in opis aplikacije -->
     <string name="app_name">NavigationShowcaseApp</string>
+    <string name="app_description">Katalog računalniških tehnologij</string>
+    <string name="app_logo">Logotip aplikacije UserNavigation</string>
+
+    <!-- Glavni zaslon -->
+    <string name="home_title">Dobrodošel v UserNavigation!</string>
+    <string name="home_description">Razišči svet računalniških tehnologij.</string>
+    <string name="recommended">Priporočeno</string>
+
+    <!-- Kategorije -->
+    <string name="category_components">Komponente</string>
+    <string name="category_languages">Programski jeziki</string>
+    <string name="category_systems">Operacijski sistemi</string>
+
+    <!-- Navigacijski predal -->
+    <string name="menu_home">Domov</string>
+    <string name="menu_components">Komponente</string>
+    <string name="menu_languages">Programski jeziki</string>
+    <string name="menu_systems">Operacijski sistemi</string>
+    <string name="menu_favorites">Priljubljeno</string>
+    <string name="menu_settings">Nastavitve</string>
+    <string name="menu_share">Deli aplikacijo</string>
+    <string name="menu_about">O aplikaciji</string>
+
+    <!-- Gumbi -->
+    <string name="add_item">Dodaj nov element</string>
+    <string name="save">Shrani</string>
+    <string name="cancel">Prekliči</string>
+    <string name="edit">Uredi</string>
+    <string name="delete">Izbriši</string>
+    <string name="share">Deli</string>
+    <string name="copy">Kopiraj</string>
+
+    <!-- Iskanje -->
+    <string name="search_hint">Išči tehnologije ...</string>
+
+    <!-- Sporočila -->
+    <string name="error_title">Vnesi naslov elementa.</string>
+    <string name="saved_successfully">Element je bil uspešno shranjen.</string>
+    <string name="deleted_successfully">Element je bil uspešno izbrisan.</string>
+    <string name="delete_confirmation">Ali res želiš izbrisati ta element?</string>
+
+    <!-- Nastavitve -->
+    <string name="settings_title">Nastavitve</string>
+    <string name="theme">Tema aplikacije</string>
+    <string name="font_size">Velikost pisave</string>
+    <string name="display_mode">Privzeti način prikaza</string>
+
+    <!-- O aplikaciji -->
+    <string name="about_description">UserNavigation je aplikacija za pregledovanje računalniških tehnologij. Omogoča pregledovanje kategorij, podrobnosti, dodajanje, urejanje, brisanje in shranjevanje priljubljenih elementov.</string>
+
 </resources>
