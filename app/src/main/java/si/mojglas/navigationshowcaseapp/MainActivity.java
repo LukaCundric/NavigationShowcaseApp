@@ -1,24 +1,204 @@
 package si.mojglas.navigationshowcaseapp;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.tabs.TabLayout;
 
 public class MainActivity extends AppCompatActivity {
+
+    // Gradniki glavnega zaslona
+    DrawerLayout drawerLayout;
+    NavigationView navigationView;
+    MaterialToolbar toolbar;
+    TabLayout tabLayout;
+    ViewPager2 viewPager;
+    FloatingActionButton fabAdd;
+
+    // Navigacijski gumb
+    ActionBarDrawerToggle drawerToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         EdgeToEdge.enable(this);
+
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // Povezava Java gradnikov z XML
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
+        toolbar = findViewById(R.id.toolbar);
+        tabLayout = findViewById(R.id.tabLayout);
+        viewPager = findViewById(R.id.viewPager);
+        fabAdd = findViewById(R.id.fabAdd);
+
+        // Ureditev sistemskih robov zaslona
+        ViewCompat.setOnApplyWindowInsetsListener(
+                drawerLayout, (v, insets) -> {
+
+                    Insets systemBars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                    );
+
+                    v.setPadding(
+                            systemBars.left,
+                            systemBars.top,
+                            systemBars.right,
+                            systemBars.bottom
+                    );
+
+                    return insets;
+                }
+        );
+
+        // Nastavitev Toolbar
+        setSupportActionBar(toolbar);
+
+        // Nastavitev navigacijskega predala
+        drawerToggle = new ActionBarDrawerToggle(
+                this,
+                drawerLayout,
+                toolbar,
+                R.string.drawer_open,
+                R.string.drawer_close
+        );
+
+        drawerLayout.addDrawerListener(drawerToggle);
+
+        drawerToggle.syncState();
+
+        // Začasna priprava treh zavihkov
+        setupTabs();
+
+        // Poslušanje klikov v navigacijskem predalu
+        setupNavigation();
+
+        // Gumb za dodajanje
+        fabAdd.setOnClickListener(v ->
+                Toast.makeText(
+                        this,
+                        "Dodajanje elementov bomo uredili v naslednjem koraku.",
+                        Toast.LENGTH_SHORT
+                ).show()
+        );
+    }
+
+    // Ustvarjanje zavihkov
+    private void setupTabs() {
+
+        tabLayout.addTab(
+                tabLayout.newTab().setText(R.string.category_components)
+        );
+
+        tabLayout.addTab(
+                tabLayout.newTab().setText(R.string.category_languages)
+        );
+
+        tabLayout.addTab(
+                tabLayout.newTab().setText(R.string.category_systems)
+        );
+
+        tabLayout.addOnTabSelectedListener(
+                new TabLayout.OnTabSelectedListener() {
+
+                    @Override
+                    public void onTabSelected(TabLayout.Tab tab) {
+
+                        int position = tab.getPosition();
+
+                        viewPager.setCurrentItem(position, true);
+                    }
+
+                    @Override
+                    public void onTabUnselected(TabLayout.Tab tab) {
+                    }
+
+                    @Override
+                    public void onTabReselected(TabLayout.Tab tab) {
+                    }
+                }
+        );
+    }
+
+    // Obravnava izbire v navigacijskem predalu
+    private void setupNavigation() {
+
+        navigationView.setNavigationItemSelectedListener(item -> {
+
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+
+                tabLayout.selectTab(tabLayout.getTabAt(0));
+
+                Toast.makeText(
+                        this,
+                        "Glavni zaslon",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            } else if (id == R.id.nav_components) {
+
+                tabLayout.selectTab(tabLayout.getTabAt(0));
+
+            } else if (id == R.id.nav_languages) {
+
+                tabLayout.selectTab(tabLayout.getTabAt(1));
+
+            } else if (id == R.id.nav_systems) {
+
+                tabLayout.selectTab(tabLayout.getTabAt(2));
+
+            } else if (id == R.id.nav_favorites) {
+
+                Toast.makeText(
+                        this,
+                        "Priljubljeni elementi bodo dodani pozneje.",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            } else if (id == R.id.nav_settings) {
+
+                Toast.makeText(
+                        this,
+                        "Nastavitve bomo izdelali pozneje.",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            } else if (id == R.id.nav_share) {
+
+                Toast.makeText(
+                        this,
+                        "Deljenje aplikacije bomo uredili pozneje.",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            } else if (id == R.id.nav_about) {
+
+                Toast.makeText(
+                        this,
+                        "UserNavigation - Katalog računalniških tehnologij",
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+
+            drawerLayout.closeDrawers();
+
+            return true;
         });
     }
 }

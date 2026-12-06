@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Ime in opis aplikacije -->
     <string name="app_name">NavigationShowcaseApp</string>
     <string name="app_description">Katalog računalniških tehnologij</string>
     <string name="app_logo">Logotip aplikacije UserNavigation</string>
@@ -52,5 +51,6 @@
 
     <!-- O aplikaciji -->
     <string name="about_description">UserNavigation je aplikacija za pregledovanje računalniških tehnologij. Omogoča pregledovanje kategorij, podrobnosti, dodajanje, urejanje, brisanje in shranjevanje priljubljenih elementov.</string>
-
+    <string name="drawer_open">Odpri navigacijski meni</string>
+    <string name="drawer_close">Zapri navigacijski meni</string>
 </resources>
