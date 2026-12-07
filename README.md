@@ -80,19 +80,28 @@ Za navigacijo po aplikaciji so uporabljeni stranski navigacijski meni (Navigatio
 
 Spodaj so prikazani posnetki zaslona aplikacije Navigation Showcase App in njenih glavnih funkcionalnosti.
 
-| **Glavni zaslon – programski jeziki** | **Glavni zaslon – operacijski sistemi** |
-|:---:|:---:|
-| <img width="350" src="https://github.com/user-attachments/assets/e0f11302-3cc5-4389-93f2-ef8b18968807" /> | <img width="350" src="https://github.com/user-attachments/assets/fac79c17-c6b4-4278-87b3-f7dfab51cfa3" /> |
-| **Stranski navigacijski meni** | **Priljubljene tehnologije** |
-| <img width="350" src="https://github.com/user-attachments/assets/569e1d18-d2f6-4ab8-80ef-6f91b23df94b" /> | <img width="350" src="https://github.com/user-attachments/assets/8ddb633e-4af7-46e6-a968-b7a6e602b47f" /> |
-| **Nastavitve aplikacije** | **Deljenje aplikacije** |
-| <img width="350" src="https://github.com/user-attachments/assets/d12e5bde-6038-4c93-9939-b4b2f3fb3acb" /> | <img width="350" src="https://github.com/user-attachments/assets/fddad344-8bf5-4bc5-b3f9-4a22f745b504" /> |
-| **Informacije o aplikaciji** | **Dodajanje tehnologije** |
-| <img width="350" src="https://github.com/user-attachments/assets/4a0c153e-f719-4a6a-9a84-f51836fbfa68" /> | <img width="350" src="https://github.com/user-attachments/assets/a20c79b8-71b2-4f1c-a1fa-5c2f6553ef52" /> |
-| **Meni z dodatnimi možnostmi** | **Meni med iskanjem** |
-| <img width="350" src="https://github.com/user-attachments/assets/52b8f924-16e6-42a6-b27e-786cf3ec65f0" /> | <img width="350" src="https://github.com/user-attachments/assets/a4d82e95-e4d9-47ff-84cc-38df846bfa87" /> |
-| **Prikaz komponent – seznam** | |
-| <img width="350" src="https://github.com/user-attachments/assets/de125b1b-c525-4872-b06f-2e918c7b59d6" /> | |
+<table>
+  <tr>
+    <th>Glavni zaslon – operacijski sistemi</th>
+    <th>Stranski navigacijski meni</th>
+    <th>Nastavitve aplikacije</th>
+  </tr>
+  <tr>
+    <td><img width="250" src="https://github.com/user-attachments/assets/fac79c17-c6b4-4278-87b3-f7dfab51cfa3" /></td>
+    <td><img width="250" src="https://github.com/user-attachments/assets/569e1d18-d2f6-4ab8-80ef-6f91b23df94b" /></td>
+    <td><img width="250" src="https://github.com/user-attachments/assets/d12e5bde-6038-4c93-9939-b4b2f3fb3acb" /></td>
+  </tr>
+  <tr>
+    <th>Deljenje aplikacije</th>
+    <th>Dodajanje tehnologije</th>
+    <th>Meni z dodatnimi možnostmi</th>
+  </tr>
+  <tr>
+    <td><img width="250" src="https://github.com/user-attachments/assets/fddad344-8bf5-4bc5-b3f9-4a22f745b504" /></td>
+    <td><img width="250" src="https://github.com/user-attachments/assets/a20c79b8-71b2-4f1c-a1fa-5c2f6553ef52" /></td>
+    <td><img width="250" src="https://github.com/user-attachments/assets/52b8f924-16e6-42a6-b27e-786cf3ec65f0" /></td>
+  </tr>
+</table>
 
 ## Cilj naloge
 
